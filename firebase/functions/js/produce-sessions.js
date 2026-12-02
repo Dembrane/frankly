@@ -7,6 +7,20 @@ const {
     notifyDembraneBridge,
 } = require('./dembrane-bridge')
 
+const {
+    VTT_FLUSH_WAIT_MS,
+    TRX_SETTLE_MS,
+    listSessionFiles,
+    listUntilMp4,
+    mp4sOf,
+    vttsOf,
+    registerMp4s,
+    registerVtts,
+    mergeTranscript,
+    reconcileArtifacts,
+} = require('./session-artifacts')
+const { deliverSessionArtifacts } = require('./external-integrations')
+
 const firestore = admin.firestore()
 const storage = admin.storage()
 const bucketName = functions.config().agora.storage_bucket_name
@@ -52,19 +66,12 @@ async function waitForMp4Files({ bucket, gcsPrefix, sessionId }) {
     )
 }
 
-function buildArtifactUpdates(mp4Files) {
-    const updates = {}
-    mp4Files.forEach((file, index) => {
-        updates[`artifactPaths.complete_mp4_${index}`] = file.name
-    })
-    return updates
-}
-
-// Triggered when a recording session transitions to 'stopped'.
-// Locates artifacts Agora deposited under gcsPrefix (MP4 recordings, VTT
-// transcripts) and registers their paths on the session document.
-const produceSessions = regionalFunctions().runWith({ timeoutSeconds: 540 }).firestore
-    .document('recording-sessions/{sessionId}')
+// On stop, register MP4/VTT artifacts and merge the transcript, then hand
+// the recording to the Dembrane bridge when the event is linked to Echo.
+// 540s leaves time for recording conversion and the Echo upload.
+const produceSessions = regionalFunctions()
+    .runWith({ timeoutSeconds: 540 })
+    .firestore.document('recording-sessions/{sessionId}')
     .onUpdate(async (change, context) => {
         const before = change.before.data()
         const after = change.after.data()
@@ -80,45 +87,59 @@ const produceSessions = regionalFunctions().runWith({ timeoutSeconds: 540 }).fir
         }
 
         const bucket = storage.bucket(bucketName)
+        const ref = change.after.ref
+        const listFiles = () => listSessionFiles(bucket, gcsPrefix)
 
-        // List all files under the session prefix once.
         let allFiles
         try {
-            const [files] = await bucket.getFiles({ prefix: `${gcsPrefix}/` })
-            allFiles = files
-
-            // STT strips non-alphanumeric chars from fileNamePrefix segments
-            // (Agora rejects them in STT but not Cloud Recording). Check the
-            // sanitized prefix too so VTT files are discovered.
-            const sanitizedPrefix = gcsPrefix
-                .split('/')
-                .map((s) => s.replace(/[^a-zA-Z0-9]/g, ''))
-                .join('/')
-            if (sanitizedPrefix !== gcsPrefix) {
-                const [extraFiles] = await bucket.getFiles({ prefix: `${sanitizedPrefix}/` })
-                allFiles = [...allFiles, ...extraFiles]
-            }
+            allFiles = await listFiles()
         } catch (err) {
             console.error(`Error listing files for session ${sessionId}:`, err)
             return null
         }
 
         // --- Register MP4 ---
+        // MP4 upload can lag the stop. Retry only if recording ran.
+        let waitedMs = 0
+        let finalMp4Files = []
         try {
             const bridgeEnabled = String(functions.config().dembrane?.enabled) === 'true'
-            const mp4Files = bridgeEnabled && after.dembraneProjectId
-                ? await waitForMp4Files({ bucket, gcsPrefix, sessionId })
-                : allFiles.filter((f) => f.name.endsWith('.mp4'))
-            if (mp4Files.length > 0) {
-                await change.after.ref.update(buildArtifactUpdates(mp4Files))
+            if (bridgeEnabled && after.dembraneProjectId) {
+                // Dembrane-linked sessions must have an MP4; this throws if
+                // none appears so the failure is recorded on the session.
+                finalMp4Files = await waitForMp4Files({ bucket, gcsPrefix, sessionId })
+            } else {
+                const hadRecording =
+                    after.agoraResourceId != null || after.agoraSid != null
+                if (hadRecording && mp4sOf(allFiles).length === 0) {
+                    const result = await listUntilMp4({ listFiles, initialFiles: allFiles })
+                    allFiles = result.files
+                    waitedMs = result.waitedMs
+                }
+                finalMp4Files = mp4sOf(allFiles)
+            }
+
+            if (finalMp4Files.length === 0) {
+                console.warn(
+                    `No MP4 found under ${gcsPrefix}/ for session ${sessionId} after waiting ${waitedMs}ms`
+                )
+            } else {
+                await registerMp4s(ref, finalMp4Files)
+                console.log(
+                    `Registered ${
+                        finalMp4Files.length
+                    } MP4(s) for session ${sessionId} after ${waitedMs}ms: ${finalMp4Files
+                        .map((f) => f.name)
+                        .join(', ')}`
+                )
             }
 
             const delivered = await notifyDembraneBridge({
-                enabled: String(functions.config().dembrane?.enabled) === 'true',
-                sessionRef: change.after.ref,
+                enabled: bridgeEnabled,
+                sessionRef: ref,
                 sessionId,
                 sessionData: after,
-                mp4Files,
+                mp4Files: finalMp4Files,
                 bridgeUrl: dembraneBridgeUrl,
                 bridgeToken: dembraneBridgeToken,
                 fetchImpl: fetch,
@@ -131,7 +152,7 @@ const produceSessions = regionalFunctions().runWith({ timeoutSeconds: 540 }).fir
                     enabled: deleteRecordingsAfterDelivery,
                     bucket,
                     gcsPrefix,
-                    sessionRef: change.after.ref,
+                    sessionRef: ref,
                     sessionId,
                     fieldValue: admin.firestore.FieldValue,
                 })
@@ -163,50 +184,89 @@ const produceSessions = regionalFunctions().runWith({ timeoutSeconds: 540 }).fir
         }
 
         // --- Register VTT transcript files ---
+        let finalVttFiles = []
+        const hasSTT = after.agoraRttAgentId != null
         try {
-            let vttFiles = allFiles.filter((f) => f.name.endsWith('.vtt'))
+            let vttFiles = vttsOf(allFiles)
 
-            // If STT was enabled but VTTs aren't found yet, the agent may still
-            // be flushing files to storage. Retry after a delay.
-            const hasSTT = after.agoraRttAgentId != null
+            // Wait for STT flush; MP4 wait counts toward it.
             if (vttFiles.length === 0 && hasSTT) {
-                console.log(
-                    `No VTT files yet for STT-enabled session ${sessionId}, waiting 15s for agent flush...`
-                )
-                await new Promise((resolve) => setTimeout(resolve, 15000))
-
-                // Re-scan both paths
-                const [retryFiles] = await bucket.getFiles({ prefix: `${gcsPrefix}/` })
-                let retryAll = retryFiles
-                const sanitizedRetry = gcsPrefix
-                    .split('/')
-                    .map((s) => s.replace(/[^a-zA-Z0-9]/g, ''))
-                    .join('/')
-                if (sanitizedRetry !== gcsPrefix) {
-                    const [extraRetry] = await bucket.getFiles({ prefix: `${sanitizedRetry}/` })
-                    retryAll = [...retryAll, ...extraRetry]
+                const remainingMs = Math.max(0, VTT_FLUSH_WAIT_MS - waitedMs)
+                if (remainingMs > 0) {
+                    console.log(
+                        `No VTT files yet for STT-enabled session ${sessionId}, waiting ${remainingMs}ms for agent flush...`
+                    )
+                    await sleep(remainingMs)
                 }
-                vttFiles = retryAll.filter((f) => f.name.endsWith('.vtt'))
+                allFiles = await listFiles()
+                vttFiles = vttsOf(allFiles)
             }
 
+            finalVttFiles = vttFiles
             if (vttFiles.length === 0) {
                 console.log(`No VTT files found under ${gcsPrefix}/ for session ${sessionId}`)
             } else {
+                await registerVtts(ref, vttFiles)
                 console.log(
-                    `Found ${vttFiles.length} VTT file(s) for session ${sessionId}: ${vttFiles
+                    `Registered ${vttFiles.length} VTT file(s) for session ${sessionId}: ${vttFiles
                         .map((f) => f.name)
                         .join(', ')}`
                 )
-                const updates = {}
-                vttFiles.forEach((f, i) => {
-                    updates[`artifactPaths.transcript_vtt_${i}`] = f.name
-                })
-                await change.after.ref.update(updates)
-                console.log(`Registered ${vttFiles.length} VTT file(s) for session ${sessionId}`)
             }
         } catch (err) {
             console.error(`Error registering VTT for session ${sessionId}:`, err)
         }
+
+        // --- Merge VTT fragments into one CSV transcript ---
+        // Zero VTTs: header-only CSV is left to the late pass, after the settle window.
+        try {
+            if (finalVttFiles.length > 0) {
+                const outPath = await mergeTranscript({
+                    bucket,
+                    firestore,
+                    ref,
+                    session: after,
+                    vttFiles: finalVttFiles,
+                    mp4Files: finalMp4Files,
+                })
+                console.log(`Registered merged transcript for session ${sessionId}: ${outPath}`)
+            }
+        } catch (err) {
+            console.error(`Error merging transcript for session ${sessionId}:`, err)
+        }
+
+        // --- Late pass: pick up fragments that landed after the first merge ---
+        if (hasSTT || finalMp4Files.length > 0) {
+            try {
+                // No VTTs yet: wait out the settle window so the empty CSV is final.
+                const stoppedMs = after.stoppedAt?.toMillis?.() ?? Date.now()
+                const settleLeftMs = TRX_SETTLE_MS - (Date.now() - stoppedMs)
+                const lateWaitMs =
+                    hasSTT && finalVttFiles.length === 0
+                        ? Math.max(VTT_FLUSH_WAIT_MS, settleLeftMs + 1000)
+                        : VTT_FLUSH_WAIT_MS
+                await sleep(lateWaitMs)
+                const fresh = (await ref.get()).data()
+                const result = await reconcileArtifacts({
+                    bucket,
+                    firestore,
+                    ref,
+                    session: fresh,
+                    deleteField: admin.firestore.FieldValue.delete(),
+                })
+                if (result.repaired) {
+                    console.log(
+                        `Late reconcile for session ${sessionId}: ${JSON.stringify(result)}`
+                    )
+                }
+            } catch (err) {
+                console.error(`Error in late reconcile for session ${sessionId}:`, err)
+            }
+        }
+
+        // --- Send ready artifacts to external integrations ---
+        // Runs last and never throws, so it cannot block artifact processing.
+        await deliverSessionArtifacts({ sessionId, sessionRef: ref })
 
         return null
     })

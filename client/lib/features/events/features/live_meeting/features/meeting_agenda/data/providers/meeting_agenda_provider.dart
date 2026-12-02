@@ -3,8 +3,6 @@ import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:client/config/environment.dart';
-import 'package:client/features/events/features/event_page/presentation/widgets/event_tabs.dart';
-import 'package:client/features/events/features/event_page/presentation/event_tabs_model.dart';
 import 'package:client/features/events/features/live_meeting/data/providers/live_meeting_provider.dart';
 import 'package:client/features/events/features/live_meeting/features/meeting_guide/data/providers/meeting_guide_card_store.dart';
 import 'package:client/core/widgets/buttons/action_button.dart';
@@ -12,7 +10,6 @@ import 'package:client/core/widgets/confirm_dialog.dart';
 import 'package:client/core/utils/visible_exception.dart';
 import 'package:client/core/data/services/logging_service.dart';
 import 'package:client/services.dart';
-import 'package:data_models/analytics/analytics_entities.dart';
 import 'package:data_models/cloud_functions/requests.dart';
 import 'package:data_models/events/event.dart';
 import 'package:data_models/events/live_meetings/live_meeting.dart';
@@ -93,7 +90,7 @@ class AgendaProvider with ChangeNotifier {
       resolveAgendaItemsForDiffusionStatement(
         _agendaItems,
         isInBreakouts
-            ? liveMeetingProvider?.assignedBreakoutRoom?.diffusionStatement
+            ? liveMeetingProvider?.currentBreakoutRoom?.diffusionStatement
             : null,
         showUnresolvedAsError: Environment.enableDevEventSettings,
       );
@@ -371,7 +368,9 @@ class AgendaProvider with ChangeNotifier {
     }
 
     if (firstAgendaItem == null) {
-      throw VisibleException('There is no meeting guide for this meeting');
+      throw VisibleException(
+        appLocalizationService.getLocalization().noMeetingGuideForThisMeeting,
+      );
     }
 
     final serverTime = clockService.now();
@@ -389,7 +388,9 @@ class AgendaProvider with ChangeNotifier {
     final currentAgendaItemIndex =
         resolvedAgendaItems.indexWhere((a) => a.id == agendaItemId);
     if (currentAgendaItemIndex < 0) {
-      throw VisibleException('Meeting Guide entry not found.');
+      throw VisibleException(
+        appLocalizationService.getLocalization().meetingGuideEntryNotFound,
+      );
     }
 
     final nextAgendaItem =
@@ -406,43 +407,6 @@ class AgendaProvider with ChangeNotifier {
         timestamp: serverTime.toUtc(),
       ),
     );
-
-    if (nextAgendaItem == null) {
-      final communityId = event?.communityId;
-      final eventId = event?.id;
-      final templateId = event?.templateId;
-
-      if (communityId == null || eventId == null) {
-        loggingService.log(
-          'AgendaProvider.finishAgendaItem: communityId or eventId is null',
-          logType: LogType.error,
-        );
-        return;
-      }
-      final LiveMeetingEvent? firstAgendaItem = currentLiveMeeting?.events
-          .where((e) => e.event == LiveMeetingEventType.agendaItemStarted)
-          .firstOrNull;
-      final DateTime? startTime = firstAgendaItem?.timestamp;
-      if (startTime == null) {
-        loggingService.log(
-          'Error determining event start time when logging analytics. Duration will be set to zero.',
-          logType: LogType.error,
-        );
-      }
-      final int durationInSeconds =
-          startTime == null ? 0 : serverTime.difference(startTime).inSeconds;
-
-      analytics.logEvent(
-        AnalyticsCompleteEventEvent(
-          communityId: communityId,
-          eventId: eventId,
-          asHost: (event?.eventType != EventType.hostless) &&
-              event?.creatorId == userService.currentUserId,
-          templateId: templateId,
-          duration: durationInSeconds,
-        ),
-      );
-    }
   }
 
   Future<void> goToPreviousAgendaItem(String? previousAgendaItemId) async {
@@ -473,7 +437,8 @@ class AgendaProvider with ChangeNotifier {
         )
         ?.agendaItem;
 
-    return resolvedAgendaItems.firstWhereOrNull((a) => a.id == currentAgendaItem);
+    return resolvedAgendaItems
+        .firstWhereOrNull((a) => a.id == currentAgendaItem);
   }
 
   bool isCurrentAgendaItem(String agendaItemId) {
@@ -540,44 +505,27 @@ class AgendaProvider with ChangeNotifier {
     return totalDuration;
   }
 
-  void viewSuggestions(BuildContext context) {
-    try {
-      final tabController =
-          Provider.of<EventTabsControllerState>(context, listen: false);
-      tabController.openTab(TabType.suggestions);
-    } on ProviderNotFoundException {
-      loggingService
-          .log('View suggestions clicked outside of event page. Doing nothing');
-    }
-  }
-
   Future<void> checkReadyToAdvance({
     String? agendaItemId,
     bool ready = true,
   }) async {
-    final eventPath = event?.fullPath;
-    if (eventPath == null) {
+    final userId = userService.currentUserId;
+    if (agendaItemId == null || userId == null || liveMeetingPath.isEmpty) {
       loggingService.log(
-        'AgendaProvider.checkReadyToAdvance: eventPath is null',
+        'AgendaProvider.checkReadyToAdvance: missing agendaItemId, userId, or '
+        'liveMeetingPath',
         logType: LogType.error,
       );
       return;
     }
 
-    await cloudFunctionsLiveMeetingService.checkAdvanceMeetingGuide(
-      CheckAdvanceMeetingGuideRequest(
-        eventPath: eventPath,
-        breakoutSessionId: (liveMeetingProvider?.isInBreakout ?? false)
-            ? liveMeetingProvider
-                ?.liveMeeting?.currentBreakoutSession?.breakoutRoomSessionId
-            : null,
-        breakoutRoomId: (liveMeetingProvider?.isInBreakout ?? false)
-            ? liveMeetingProvider?.currentBreakoutRoomId
-            : null,
-        userReadyAgendaId: agendaItemId,
-        ready: ready,
-        presentIds: liveMeetingProvider?.presentParticipantIds ?? [],
-      ),
+    // Write vote to the participant-details doc. ParticipantAgendaItemDetailsOnWrite
+    // trigger fires on this write to eval advance or not.
+    await firestoreMeetingGuideService.setReadyToAdvance(
+      agendaItemId: agendaItemId,
+      userId: userId,
+      liveMeetingPath: liveMeetingPath,
+      ready: ready,
     );
   }
 
@@ -630,32 +578,49 @@ class AgendaProvider with ChangeNotifier {
     );
   }
 
-  Future<void> toggleMoveForward({
+  /// Gate ready/advance actions for [currentAgendaItemId]. Show "just started"
+  /// confirmation when marking ready early on, and return false if canceled.
+  /// Return true if un-readying, host-manual advanced, or for polls/videos.
+  Future<bool> confirmReadyToMoveOn({
     required String currentAgendaItemId,
     bool userIsReady = true,
   }) async {
     // Undoing a ready-to-move-on vote never advances the meeting, so it
     // never needs the "just started" double-check.
-    if (userIsReady) {
-      final timeInState = timeInSection(currentAgendaItemId);
-      final doubleCheckDuration =
-          currentAgendaItemId == MeetingGuideCardStore.startAgendaItemId
-              ? _startItemAdvanceConfirmationThreshold
-              : _agendaItemAdvanceConfirmationThreshold;
-      final suppressWarning = currentAgendaItem?.type == AgendaItemType.poll ||
-          currentAgendaItem?.type == AgendaItemType.video;
+    if (!userIsReady) return true;
 
-      if (timeInState < doubleCheckDuration &&
-          !suppressWarning &&
-          !canUserControlMeeting) {
-        final confirmed = await ConfirmDialog(
-          mainText:
-              'This agenda item just started! Are you sure you want to move on?',
-          cancelText: appLocalizationService.getLocalization().cancel,
-        ).show();
-        if (!confirmed) return;
-      }
+    final timeInState = timeInSection(currentAgendaItemId);
+    final doubleCheckDuration =
+        currentAgendaItemId == MeetingGuideCardStore.startAgendaItemId
+            ? _startItemAdvanceConfirmationThreshold
+            : _agendaItemAdvanceConfirmationThreshold;
+    final suppressWarning = currentAgendaItem?.type == AgendaItemType.poll ||
+        currentAgendaItem?.type == AgendaItemType.video;
+
+    if (timeInState < doubleCheckDuration &&
+        !suppressWarning &&
+        !canUserControlMeeting) {
+      return ConfirmDialog(
+        mainText: appLocalizationService
+            .getLocalization()
+            .agendaItemJustStartedConfirm,
+        cancelText: appLocalizationService.getLocalization().cancel,
+      ).show();
     }
+    return true;
+  }
+
+  Future<void> toggleMoveForward({
+    required String currentAgendaItemId,
+    bool userIsReady = true,
+  }) async {
+    if (!await confirmReadyToMoveOn(
+      currentAgendaItemId: currentAgendaItemId,
+      userIsReady: userIsReady,
+    )) {
+      return;
+    }
+
     if (canUserControlMeeting) {
       if (currentAgendaItemId == MeetingGuideCardStore.startAgendaItemId) {
         await startMeeting();

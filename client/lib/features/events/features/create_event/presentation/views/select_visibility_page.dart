@@ -1,3 +1,4 @@
+import 'package:client/core/localization/localization_helper.dart';
 import 'package:client/config/environment.dart';
 import 'package:client/styles/styles.dart';
 import 'package:flutter/material.dart';
@@ -37,7 +38,7 @@ class _SelectVisibilityPageState extends State<SelectVisibilityPage> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         HeightConstrainedText(
-          'Public or private?',
+          context.l10n.publicOrPrivate,
           style: AppTextStyle.headline1,
         ),
         SizedBox(height: 20),
@@ -96,8 +97,9 @@ class _SelectVisibilityPageState extends State<SelectVisibilityPage> {
             ),
             textColor: context.theme.colorScheme.primary,
             communityId: dialogModel.communityProvider.communityId,
-            label:
-                'Feature on ${dialogModel.communityProvider.community.name} homepage',
+            label: context.l10n.featureOnCommunityHomepage(
+              dialogModel.communityProvider.community.name ?? '',
+            ),
             documentId: dialogModel.event.id,
             documentPath:
                 '${dialogModel.event.collectionPath}/${dialogModel.event.id}',

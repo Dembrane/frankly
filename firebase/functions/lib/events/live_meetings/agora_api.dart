@@ -11,6 +11,7 @@ import 'package:node_interop/node.dart';
 import 'package:node_http/node_http.dart' as http;
 import 'dart:convert' as convert;
 import '../../utils/infra/firestore_utils.dart';
+import 'agora_stt_api.dart';
 
 AgoraTokenModule get agoraModule =>
     _agoraModule ??= require('agora-token') as AgoraTokenModule;
@@ -30,6 +31,36 @@ final _agoraStorageAccessKey =
     functions.config.get('agora.storage_access_key') as String;
 final _agoraStorageSecretKey =
     functions.config.get('agora.storage_secret_key') as String;
+
+/// Optional Cloud Recording region ("EU", "NA", "AP" or "CN"). When set, Agora
+/// runs the recording in that region instead of picking one itself.
+final _agoraRecordingRegion =
+    functions.config.get('agora.recording_region') as String?;
+
+/// Region codes accepted by Agora Cloud Recording.
+const agoraRecordingRegions = {'CN', 'AP', 'EU', 'NA'};
+
+/// `clientRequest` for the Cloud Recording acquire call. Without a configured
+/// region the request stays empty, which is the previous behaviour. An unknown
+/// region is logged and left out, so recording still works with Agora's
+/// default region instead of failing.
+Map<String, Object> recordingAcquireClientRequest(String? recordingRegion) {
+  final Map<String, Object> request = {};
+
+  final region = recordingRegion?.trim().toUpperCase() ?? '';
+  if (region.isNotEmpty) {
+    if (agoraRecordingRegions.contains(region)) {
+      request['region'] = region;
+    } else {
+      print(
+        'Ignoring invalid agora.recording_region "$recordingRegion". '
+        'Expected one of ${agoraRecordingRegions.join(', ')}.',
+      );
+    }
+  }
+
+  return request;
+}
 
 class AgoraUtils {
   String createToken({required int uid, required String roomId}) {
@@ -160,6 +191,17 @@ class AgoraUtils {
       return;
     }
 
+    // Stop STT agent FIRST so VTT files are flushed to storage before the
+    // recording stop triggers produceSessions (which looks for VTTs).
+    final agentId = session.agoraRttAgentId;
+    if (agentId != null) {
+      try {
+        await AgoraSttApi(agoraUtils: this).stopTranscription(agentId: agentId);
+      } catch (e) {
+        print('Error stopping STT agent for session $sessionId: $e');
+      }
+    }
+
     if (session.agoraResourceId != null && session.agoraSid != null) {
       try {
         final result = await http.post(
@@ -209,7 +251,7 @@ class AgoraUtils {
     final body = convert.json.encode({
       'cname': roomId,
       'uid': _recordingUid.toString(),
-      'clientRequest': {},
+      'clientRequest': recordingAcquireClientRequest(_agoraRecordingRegion),
     });
 
     final result = await http.post(
@@ -245,6 +287,15 @@ class AgoraUtils {
         'recordingConfig': {
           'channelType': 1,
           'maxIdleTime': 300,
+          // STT bots join as publishers; keep them out of the mixed layout.
+          'unSubscribeVideoUids': [
+            sttSubBotUid.toString(),
+            sttPubBotUid.toString(),
+          ],
+          'unSubscribeAudioUids': [
+            sttSubBotUid.toString(),
+            sttPubBotUid.toString(),
+          ],
           'transcodingConfig': {
             'height': 360,
             'width': 640,

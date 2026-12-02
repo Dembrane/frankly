@@ -7,7 +7,6 @@ import 'package:functions/utils/infra/firestore_event_function.dart';
 import 'package:functions/cloud_function.dart';
 import 'package:functions/admin/payments/cancel_stripe_subscription_plan.dart';
 import 'package:functions/events/live_meetings/breakouts/advance_meeting_guide_after_delay_server.dart';
-import 'package:functions/events/live_meetings/breakouts/check_advance_meeting_guide.dart';
 import 'package:functions/events/live_meetings/breakouts/check_assign_to_breakouts.dart';
 import 'package:functions/events/live_meetings/breakouts/check_hostless_go_to_breakouts.dart';
 import 'package:functions/community/create_announcement.dart';
@@ -18,6 +17,8 @@ import 'package:functions/events/live_meetings/create_live_stream.dart';
 import 'package:functions/admin/payments/create_stripe_connected_account.dart';
 import 'package:functions/admin/payments/create_subscription_checkout_session.dart';
 import 'package:functions/events/event_ended.dart';
+import 'package:functions/events/live_meetings/end_meeting_for_all.dart';
+import 'package:functions/events/live_meetings/scheduled_end_meeting.dart';
 import 'package:functions/events/live_meetings/breakouts/get_breakout_room_assignment.dart';
 import 'package:functions/events/live_meetings/breakouts/get_breakout_room_join_info.dart';
 import 'package:functions/events/calendar/get_calendar_link.dart';
@@ -34,6 +35,8 @@ import 'package:functions/admin/payments/get_stripe_subscription_plan_info.dart'
 import 'package:functions/community/get_user_admin_details.dart';
 import 'package:functions/events/live_meetings/get_user_id_from_agora_id.dart';
 import 'package:functions/events/live_meetings/breakouts/initiate_breakouts.dart';
+import 'package:functions/events/live_meetings/breakouts/on_participant_agenda_item_details.dart';
+import 'package:functions/events/live_meetings/breakouts/on_live_meeting.dart';
 import 'package:functions/events/join_event.dart';
 import 'package:functions/events/live_meetings/breakouts/reassign_breakout_room.dart';
 import 'package:functions/events/live_meetings/reset_participant_agenda_items.dart';
@@ -77,7 +80,6 @@ import 'package:uuid/uuid.dart';
 
 final _onCallFunctions = <CloudFunction>[
   CancelStripeSubscriptionPlan(),
-  CheckAdvanceMeetingGuide(),
   CheckAssignToBreakouts(),
   CheckHostlessGoToBreakouts(),
   CreateAnnouncement(),
@@ -119,6 +121,7 @@ final _onCallFunctions = <CloudFunction>[
   UpdateStripeSubscriptionPlan(),
   VoteToKick(),
   EventEnded(),
+  EndMeetingForAll(),
 ];
 
 final _onRequestFunctions = <CloudFunction>[
@@ -130,6 +133,7 @@ final _onRequestFunctions = <CloudFunction>[
   EmailEventReminder(),
   ExtendCloudTaskScheduler(),
   MuxWebhooks(),
+  ScheduledEndMeeting(),
   ShareLink(),
   StripeConnectedAccountWebhooks(),
   StripeWebhooks(),
@@ -151,6 +155,8 @@ final _cloudFunctions = <CloudFunction>[
 final _eventFunctions = <FirestoreEventFunction>[
   OnEvent(),
   OnEventParticipant(),
+  OnParticipantAgendaItemDetails(),
+  OnLiveMeeting(),
   OnDiscussionThread(),
   OnDiscussionThreadComment(),
   OnCommunity(),
@@ -161,7 +167,8 @@ final _eventFunctions = <FirestoreEventFunction>[
 
 void _registerServices() {
   setFirebaseAppFactory(() => FirebaseAdmin.instance.initializeApp()!);
-  // Force initialization before any exported function code reads Firestore.
+  // reference firebaseApp to call initializeApp() and set singleton prior to
+  // javascript function registration
   firebaseApp.firestore();
   GetIt.instance.registerSingleton(const Uuid());
 }
@@ -178,6 +185,16 @@ void _registerJsFunctions() {
       require('../js/agora-recording-webhook.js');
   functions['imageProxy'] = require('../js/image-proxy.js');
   functions['ServeIndex'] = require('../js/serve-index.js');
+  functions['upsertExternalIntegration'] =
+      require('../js/upsert-external-integration.js');
+  functions['rotateExternalIntegrationSecret'] =
+      require('../js/rotate-external-integration-secret.js');
+  functions['deleteExternalIntegration'] =
+      require('../js/delete-external-integration.js');
+  functions['resendExternalIntegrationDelivery'] =
+      require('../js/resend-external-integration-delivery.js');
+  functions['externalIntegrationDeliveryTask'] =
+      require('../js/external-integration-delivery-task.js');
 }
 
 String _configValueOrEmpty(String key) {

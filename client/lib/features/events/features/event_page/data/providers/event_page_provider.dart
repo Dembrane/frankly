@@ -1,3 +1,4 @@
+import 'package:client/core/widgets/delete_dialog.dart';
 import 'dart:async';
 
 import 'package:beamer/beamer.dart';
@@ -110,8 +111,7 @@ class EventPageProvider with ChangeNotifier {
             return JoinEventResults(isJoined: false);
           }
 
-          // This is a new user.
-          // Show RSVP dialog on hosted events.
+          // Show RSVP dialog on hosted events, if applicable
           if (eventProvider.event.eventType == EventType.hosted &&
               showConfirm) {
             final confirmed = await verifyAvailableForEvent(
@@ -125,10 +125,8 @@ class EventPageProvider with ChangeNotifier {
           final hasSurveyQuestions = eventProvider
                   .event.breakoutRoomDefinition?.breakoutQuestions.isNotEmpty ??
               false;
-          final showSurveyDialog =
-              hasSurveyQuestions && !eventProvider.event.isLiveStream;
           SurveyDialogResult? surveyDialogResult;
-          if (showSurveyDialog) {
+          if (hasSurveyQuestions) {
             surveyDialogResult = await SurveyDialog.show(
               communityProvider: communityProvider,
               eventProvider: eventProvider,
@@ -223,8 +221,7 @@ class EventPageProvider with ChangeNotifier {
     /// survey questions or if the participant hasn't answered all questions,
     /// and if the event is not a livestream.
     final showSurveyDialog = (!questionsMatch || !answeredAllQuestions) &&
-        currentSurveyQuestions.isNotEmpty &&
-        !eventProvider.event.isLiveStream;
+        currentSurveyQuestions.isNotEmpty;
     if (showSurveyDialog) {
       final surveyDialogResult = await SurveyDialog.show(
         communityProvider: communityProvider,
@@ -304,12 +301,12 @@ class EventPageProvider with ChangeNotifier {
   }
 
   Future<bool> cancelEvent() async {
-    final cancel = await ConfirmDialog(
+    final cancel = await DeleteDialog(
       title: appLocalizationService.getLocalization().cancelEvent,
-      mainText:
+      content:
           appLocalizationService.getLocalization().cancelEventConfirmation,
-      confirmText: appLocalizationService.getLocalization().yesCancel,
-      cancelText: appLocalizationService.getLocalization().no,
+      confirmText: appLocalizationService.getLocalization().cancelEvent,
+      cancelText: appLocalizationService.getLocalization().keepEvent,
     ).show();
     if (!cancel) return false;
 

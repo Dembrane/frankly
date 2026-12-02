@@ -1,9 +1,11 @@
+import 'dart:async';
+
 import 'package:client/core/utils/date_utils.dart';
 import 'package:client/core/utils/template_utils.dart';
 import 'package:client/core/utils/navigation_utils.dart';
 import 'package:client/core/utils/toast_utils.dart';
 import 'package:client/core/widgets/media_settings_widget.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:client/features/auth/utils/auth_utils.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -21,8 +23,8 @@ import 'package:client/core/widgets/buttons/circle_icon_button.dart';
 import 'package:client/features/events/features/event_page/presentation/widgets/event_pop_up_menu_button.dart';
 import 'package:client/features/events/features/event_page/presentation/views/participants_dialog.dart';
 import 'package:client/features/events/features/event_page/presentation/widgets/warning_info.dart';
-import 'package:client/features/community/presentation/widgets/carousel/time_indicator.dart';
 import 'package:client/core/localization/localization_helper.dart';
+import 'package:intl/intl.dart';
 import 'package:client/features/community/data/providers/community_provider.dart';
 import 'package:client/features/templates/features/create_template/presentation/views/create_custom_template_page.dart';
 import 'package:client/features/templates/features/create_template/presentation/views/create_template_dialog.dart';
@@ -86,10 +88,10 @@ class EventInfo extends StatefulHookWidget {
   }) onJoinEvent;
 
   @override
-  State<EventInfo> createState() => _EventInfoState();
+  EventInfoState createState() => EventInfoState();
 }
 
-class _EventInfoState extends State<EventInfo> {
+class EventInfoState extends State<EventInfo> {
   EventProvider get _eventProvider => Provider.of<EventProvider>(context);
 
   BehaviorSubjectWrapper<List<Featured>>? _featuredStream;
@@ -144,7 +146,7 @@ class _EventInfoState extends State<EventInfo> {
       return _ParticipantStatus.needsParticipants;
     }
 
-    final maxParticipants = _event.maxParticipants ?? 0;
+    final maxParticipants = _event.effectiveMaxParticipants;
 
     if (_eventProvider.participantCount >= maxParticipants) {
       return _ParticipantStatus.full;
@@ -264,8 +266,7 @@ class _EventInfoState extends State<EventInfo> {
   Future<void> _showRefreshTemplateDialog() async {
     await ConfirmDialog(
       title: context.l10n.confirmRefreshTemplate,
-      subText: 'Your event will be reset to the original template. '
-          'The list of attendees will not be affected.',
+      subText: context.l10n.resetEventToTemplateWarning,
       confirmText: context.l10n.yesRefresh,
       onConfirm: (context) async {
         await alertOnError(context, () async {
@@ -361,8 +362,8 @@ class _EventInfoState extends State<EventInfo> {
           ),
         ),
       ),
-      toolTipText: 'Event Settings',
-      icon: CupertinoIcons.gear_alt,
+      toolTipText: context.l10n.eventSettings,
+      icon: Icons.settings_outlined,
     );
   }
 
@@ -394,62 +395,60 @@ class _EventInfoState extends State<EventInfo> {
     bool? hasCompletedMirrorCheck = true;
 
     return ActionButton(
+      text: text,
       height: 64,
       type: isEventOpen ? ActionButtonType.filled : ActionButtonType.outline,
       key: EventInfo.enterEventButtonKey,
       expand: true,
-      onPressed: () async {
-        // Show mirror check if not completed before in this event
-        if (!sharedPreferencesService
-            .hasMirrorCheckCompletedForEvent(widget.event.id)) {
-          hasCompletedMirrorCheck = await showDialog(
-            barrierDismissible: false,
-            context: navigatorState.context,
-            builder: (context) {
-              return MediaSettingsWidget(
-                shouldShowVideoPreview: true,
-                isMirrorCheck: true,
-              );
-            },
-          );
+      onPressed: () => guardSignedIn(
+        () async {
+          // Show mirror check if not completed before in this event
+          if (!sharedPreferencesService
+              .hasMirrorCheckCompletedForEvent(widget.event.id)) {
+            hasCompletedMirrorCheck = await showDialog(
+              barrierDismissible: false,
+              context: navigatorState.context,
+              builder: (context) {
+                return MediaSettingsWidget(
+                  shouldShowVideoPreview: true,
+                  hostedEvent: widget.event.isHosted,
+                  isMirrorCheck: true,
+                  isSelfView: true,
+                );
+              },
+            );
 
-          // If the user cancels the mirror check, do not set the mirror check as completed and bail
-          if (hasCompletedMirrorCheck == null ||
-              hasCompletedMirrorCheck == false) {
-            return;
+            // If the user cancels the mirror check, do not set the mirror check as completed and bail
+            if (hasCompletedMirrorCheck == null ||
+                hasCompletedMirrorCheck == false) {
+              return;
+            }
+            await sharedPreferencesService
+                .setMirrorCheckCompleteForEvent(widget.event.id);
           }
-          await sharedPreferencesService
-              .setMirrorCheckCompleteForEvent(widget.event.id);
-        }
 
-        // If the user cancels the mirror check, do not join the event and bail
-        if (hasCompletedMirrorCheck == null ||
-            hasCompletedMirrorCheck == false) {
-          return;
-        }
-
-        final successfullyJoined =
-            await widget.onJoinEvent(enterMeeting: isEventOpen || kDebugMode);
-        if (!mounted) return;
-        if (!isEventOpen && !successfullyJoined) {
-          // If the event is not open yet, we expect user not to be able to join.
-          // Show the "not started" message for events that are not open and not joined, unless they're past concluded events.
-          if (daysDifference >= 0) {
-            await showAlert(
+          final successfullyJoined =
+              await widget.onJoinEvent(enterMeeting: isEventOpen || kDebugMode);
+          if (!mounted) return;
+          if (!isEventOpen && !successfullyJoined) {
+            // If the event is not open yet, we expect user not to be able to join.
+            // Show the "not started" message for events that are not open and not joined, unless they're past concluded events.
+            if (daysDifference >= 0) {
+              await showAlert(
+                context,
+                context.l10n.eventHasNotStartedYet,
+              );
+            }
+            return;
+          } else if (!successfullyJoined) {
+            showRegularToast(
               context,
-              context.l10n.eventHasNotStartedYet,
+              context.l10n.eventWasNotEntered,
+              toastType: ToastType.neutral,
             );
           }
-          return;
-        } else if (!successfullyJoined) {
-          showRegularToast(
-            context,
-            context.l10n.eventWasNotEntered,
-            toastType: ToastType.neutral,
-          );
-        }
-      },
-      text: text,
+        },
+      ),
     );
   }
 
@@ -598,25 +597,93 @@ class _EventInfoState extends State<EventInfo> {
           .asStream(),
       builder: (context, snapshot) {
         if (snapshot == null) return SizedBox.shrink();
-        return CalendarMenuButton(
-          onSelected: (selection) {
-            switch (selection) {
-              case CalendarMenuSelection.google:
-                launch(snapshot.googleCalendarLink);
-                break;
-              case CalendarMenuSelection.office365:
-                launch(snapshot.office365CalendarLink);
-                break;
-              case CalendarMenuSelection.outlook:
-                launch(snapshot.outlookCalendarLink);
-                break;
-              case CalendarMenuSelection.ical:
-                _downloadICSfile(snapshot.icsLink);
-            }
+        return Builder(
+          builder: (context) {
+            return ActionButton(
+              onPressed: () async {
+                final button = context.findRenderObject() as RenderBox;
+                final overlay = Navigator.of(context)
+                    .overlay!
+                    .context
+                    .findRenderObject() as RenderBox;
+                final position = RelativeRect.fromRect(
+                  Rect.fromPoints(
+                    button.localToGlobal(
+                      Offset(0, button.size.height),
+                      ancestor: overlay,
+                    ),
+                    button.localToGlobal(
+                      button.size.bottomRight(Offset.zero),
+                      ancestor: overlay,
+                    ),
+                  ),
+                  Offset.zero & overlay.size,
+                );
+                final selection = await showMenu<CalendarMenuSelection>(
+                  context: context,
+                  position: position,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  items: CalendarMenuSelection.values.map((e) {
+                    final text = _getCalendarMenuText(e);
+                    return PopupMenuItem(
+                      value: e,
+                      padding: EdgeInsets.all(10.0),
+                      child: SizedBox(
+                        width: 100,
+                        child: HeightConstrainedText(
+                          text,
+                          style: context.theme.textTheme.bodyLarge,
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                );
+                if (selection == null) return;
+                switch (selection) {
+                  case CalendarMenuSelection.google:
+                    unawaited(launch(snapshot.googleCalendarLink));
+                    break;
+                  case CalendarMenuSelection.office365:
+                    unawaited(launch(snapshot.office365CalendarLink));
+                    break;
+                  case CalendarMenuSelection.outlook:
+                    unawaited(launch(snapshot.outlookCalendarLink));
+                    break;
+                  case CalendarMenuSelection.ical:
+                    _downloadICSfile(snapshot.icsLink);
+                }
+              },
+              type: ActionButtonType.outline,
+              color: context.theme.colorScheme.surfaceContainerLowest,
+              icon: Icon(
+                Icons.calendar_month_outlined,
+                size: 20,
+                color: context.theme.colorScheme.onSurfaceVariant,
+              ),
+              text: context.l10n.addToCalendar,
+              textStyle: context.theme.textTheme.bodyMedium!.copyWith(
+                color: context.theme.colorScheme.onSurfaceVariant,
+              ),
+            );
           },
         );
       },
     );
+  }
+
+  String _getCalendarMenuText(CalendarMenuSelection selection) {
+    switch (selection) {
+      case CalendarMenuSelection.google:
+        return context.l10n.googleCalendar;
+      case CalendarMenuSelection.outlook:
+        return context.l10n.outlookCalendar;
+      case CalendarMenuSelection.office365:
+        return context.l10n.office365Calendar;
+      case CalendarMenuSelection.ical:
+        return context.l10n.iCalCalendar;
+    }
   }
 
   Widget _buildCancelEventButton() {
@@ -629,8 +696,25 @@ class _EventInfoState extends State<EventInfo> {
         size: 20,
         color: context.theme.colorScheme.onSurfaceVariant,
       ),
-      text: 'Cancel event',
+      text: context.l10n.cancelEvent,
       textStyle: context.theme.textTheme.bodyMedium!.copyWith(
+        color: context.theme.colorScheme.onSurfaceVariant,
+      ),
+    );
+  }
+
+  Widget _buildMessageParticipantsButton() {
+    return ActionButton(
+      onPressed: widget.onMessagePressed,
+      type: ActionButtonType.outline,
+      color: context.theme.colorScheme.surfaceContainerLowest,
+      icon: Icon(
+        Icons.send_outlined,
+        size: 24,
+        color: context.theme.colorScheme.onSurfaceVariant,
+      ),
+      text: context.l10n.messageParticipants,
+      textStyle: context.theme.textTheme.titleMedium!.copyWith(
         color: context.theme.colorScheme.onSurfaceVariant,
       ),
     );
@@ -652,7 +736,7 @@ class _EventInfoState extends State<EventInfo> {
           SizedBox(width: 10),
           Flexible(
             child: Text(
-              'Cancel',
+              context.l10n.cancel,
               style: context.theme.textTheme.bodyMedium!.copyWith(
                 color: context.theme.colorScheme.onSurfaceVariant,
               ),
@@ -679,7 +763,7 @@ class _EventInfoState extends State<EventInfo> {
         if (isPublic) {
           if (_canEditEvent) {
             text =
-                '${context.l10n.publicVisibility}${featuredItems!.any((f) => f.documentPath == docPath) && _canModerateEvent ? ', Featured' : ''}';
+                '${context.l10n.publicVisibility}${featuredItems!.any((f) => f.documentPath == docPath) && _canModerateEvent ? ', ${context.l10n.featured}' : ''}';
             appAsset = AppAsset.kGlobePng;
           } else {
             text = null;
@@ -737,7 +821,9 @@ class _EventInfoState extends State<EventInfo> {
         SizedBox(width: 5),
         Flexible(
           child: Text(
-            'Follow ${Provider.of<CommunityProvider>(context).community.name} for access to all events and resources.',
+            context.l10n.followCommunityAccess(
+              Provider.of<CommunityProvider>(context).community.name.toString(),
+            ),
             style: context.theme.textTheme.bodyMedium,
           ),
         ),
@@ -807,18 +893,9 @@ class _EventInfoState extends State<EventInfo> {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    VerticalTimeAndDateIndicator(
-                      shadow: false,
-                      padding: EdgeInsets.only(right: 24),
-                      time: DateTime.fromMillisecondsSinceEpoch(
-                        (eventProvider
-                                .event.scheduledTime?.millisecondsSinceEpoch ??
-                            0),
-                      ),
-                    ),
                     SizedBox(
-                      height: isMobile ? 90 : 100,
-                      width: isMobile ? 90 : 100,
+                      height: isMobile ? 100 : 120,
+                      width: isMobile ? 100 : 120,
                       child: CustomStreamBuilder<Template>(
                         entryFrom: '_EventInfoState.build',
                         stream: Provider.of<TemplateProvider>(context)
@@ -844,15 +921,7 @@ class _EventInfoState extends State<EventInfo> {
                       ),
                   ],
                 ),
-                SizedBox(height: 20),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    _buildEventVisibility(),
-                    _buildEventTypeName(),
-                  ],
-                ),
-                SizedBox(height: 10),
+                SizedBox(height: 16),
                 Row(
                   children: [
                     Flexible(
@@ -867,6 +936,35 @@ class _EventInfoState extends State<EventInfo> {
                         ),
                       ),
                     ),
+                  ],
+                ),
+                SizedBox(height: 6),
+                Builder(
+                  builder: (context) {
+                    final scheduledTime = eventProvider.event.scheduledTime;
+                    if (scheduledTime == null) return SizedBox.shrink();
+                    final date = DateFormat('EEE, MMM d').format(scheduledTime);
+                    final timeFormat = DateFormat('h:mma');
+                    final start = timeFormat.format(scheduledTime);
+                    final endDateTime = scheduledTime.add(
+                      Duration(minutes: eventProvider.event.durationInMinutes),
+                    );
+                    final end = timeFormat.format(endDateTime);
+                    return HeightConstrainedText(
+                      '$date, $start - $end',
+                      style: context.theme.textTheme.titleMedium!.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: context.theme.colorScheme.onSurfaceVariant,
+                      ),
+                    );
+                  },
+                ),
+                SizedBox(height: 10),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    _buildEventVisibility(),
+                    _buildEventTypeName(),
                   ],
                 ),
                 SizedBox(height: 10),
@@ -916,14 +1014,6 @@ class _EventInfoState extends State<EventInfo> {
                           ),
                         ),
                       ),
-                      if (_canEditEvent)
-                        CircleIconButton(
-                          onPressed: widget.onMessagePressed,
-                          toolTipText: 'Message',
-                          icon: CupertinoIcons.paperplane,
-                          color: context.theme.colorScheme.surfaceContainer,
-                          iconColor: context.theme.colorScheme.onSurface,
-                        ),
                     ],
                   ),
                 ),
@@ -934,25 +1024,22 @@ class _EventInfoState extends State<EventInfo> {
                   SizedBox(height: 10),
                 _buildJoinEventButton(),
                 SizedBox(height: 10),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    if (canCancelParticipation || _canEditEvent)
-                      Expanded(child: _buildAddToCalendar()),
-                    if (canCancelParticipation) ...[
-                      Expanded(child: _buildCancelParticipationButton()),
-                    ] else if (context
-                            .watch<EventPermissionsProvider>()
-                            .canCancelEvent &&
-                        _event.status != EventStatus.canceled) ...[
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: _buildCancelEventButton(),
-                      ),
-                    ],
-                  ],
-                ),
+                if (canCancelParticipation || _canEditEvent) ...[
+                  SizedBox(height: 4),
+                  Center(child: _buildAddToCalendar()),
+                ],
+                if (canCancelParticipation) ...[
+                  SizedBox(height: 4),
+                  Center(child: _buildCancelParticipationButton()),
+                ] else if (context
+                        .watch<EventPermissionsProvider>()
+                        .canCancelEvent &&
+                    _event.status != EventStatus.canceled) ...[
+                  SizedBox(height: 4),
+                  Center(child: _buildCancelEventButton()),
+                ],
+                if (_canEditEvent)
+                  Center(child: _buildMessageParticipantsButton()),
                 if (showPrerequisiteWarning) ...[
                   SizedBox(height: 10),
                   PrerequisiteTemplateWidget(
@@ -979,11 +1066,11 @@ class _EventInfoState extends State<EventInfo> {
         appAsset = null;
         break;
       case EventType.hostless:
-        type = 'Hostless';
+        type = context.l10n.hostless;
         appAsset = AppAsset.kHostlessPng;
         break;
       case EventType.livestream:
-        type = 'Livestream';
+        type = context.l10n.livestream;
         appAsset = AppAsset.kPlayScreenPng;
         break;
     }

@@ -17,7 +17,46 @@
     "firebase/functions/js/repair-session-artifacts.js": [
       "repairSessionArtifacts"
     ],
+    "client/web/index.html": ["ServeIndex"],
     "firebase/functions/js/serve-index.js": ["ServeIndex"],
+    "firebase/functions/js/content-security-policy.js": ["ServeIndex"],
+    "firebase/functions/js/session-artifacts.js": [
+      "produceSessions",
+      "repairSessionArtifacts"
+    ],
+    "firebase/functions/js/transcript-merge.js": [
+      "produceSessions",
+      "repairSessionArtifacts"
+    ],
+    "firebase/functions/js/upsert-external-integration.js": [
+      "upsertExternalIntegration"
+    ],
+    "firebase/functions/js/rotate-external-integration-secret.js": [
+      "rotateExternalIntegrationSecret"
+    ],
+    "firebase/functions/js/delete-external-integration.js": [
+      "deleteExternalIntegration"
+    ],
+    "firebase/functions/js/resend-external-integration-delivery.js": [
+      "resendExternalIntegrationDelivery"
+    ],
+    "firebase/functions/js/external-integration-delivery-task.js": [
+      "externalIntegrationDeliveryTask"
+    ],
+    "firebase/functions/lib/events/external_integration_defaults.dart": [
+      "EventOnCreate"
+    ],
+    "firebase/functions/js/external-integrations/index.js": ["upsertExternalIntegration", "rotateExternalIntegrationSecret", "deleteExternalIntegration", "resendExternalIntegrationDelivery", "externalIntegrationDeliveryTask", "produceSessions", "repairSessionArtifacts"],
+    "firebase/functions/js/external-integrations/config.js": ["upsertExternalIntegration", "rotateExternalIntegrationSecret", "deleteExternalIntegration", "resendExternalIntegrationDelivery", "externalIntegrationDeliveryTask", "produceSessions", "repairSessionArtifacts"],
+    "firebase/functions/js/external-integrations/url-validation.js": ["upsertExternalIntegration", "rotateExternalIntegrationSecret", "deleteExternalIntegration", "resendExternalIntegrationDelivery", "externalIntegrationDeliveryTask", "produceSessions", "repairSessionArtifacts"],
+    "firebase/functions/js/external-integrations/delivery.js": ["upsertExternalIntegration", "rotateExternalIntegrationSecret", "deleteExternalIntegration", "resendExternalIntegrationDelivery", "externalIntegrationDeliveryTask", "produceSessions", "repairSessionArtifacts"],
+    "firebase/functions/js/external-integrations/admin.js": ["upsertExternalIntegration", "rotateExternalIntegrationSecret", "deleteExternalIntegration"],
+    "firebase/functions/js/external-integrations/signing.js": ["upsertExternalIntegration", "rotateExternalIntegrationSecret", "deleteExternalIntegration", "resendExternalIntegrationDelivery", "externalIntegrationDeliveryTask", "produceSessions", "repairSessionArtifacts"],
+    "firebase/functions/js/external-integrations/payload.js": ["upsertExternalIntegration", "rotateExternalIntegrationSecret", "deleteExternalIntegration", "resendExternalIntegrationDelivery", "externalIntegrationDeliveryTask", "produceSessions", "repairSessionArtifacts"],
+    "firebase/functions/js/external-integrations/retry.js": ["resendExternalIntegrationDelivery", "externalIntegrationDeliveryTask", "produceSessions", "repairSessionArtifacts"],
+    "firebase/functions/js/external-integrations/task-handler.js": ["externalIntegrationDeliveryTask"],
+    "firebase/functions/js/external-integrations/http-post.js": ["resendExternalIntegrationDelivery", "externalIntegrationDeliveryTask", "produceSessions", "repairSessionArtifacts"],
+    "firebase/functions/js/external-integrations/cloud-tasks.js": ["resendExternalIntegrationDelivery", "externalIntegrationDeliveryTask", "produceSessions", "repairSessionArtifacts"],
     "firebase/functions/lib/admin/partner_agreements/on_partner_agreements.dart": [
       "PartnerAgreementOnCreate",
       "PartnerAgreementOnUpdate"
@@ -53,6 +92,8 @@
       "StripeWebhooks"
     ],
     "firebase/functions/lib/admin/payments/analytics_util.dart": [
+      "endMeetingForAll",
+      "ScheduledEndMeeting",
       "createStripeConnectedAccount",
       "StripeWebhooks"
     ],
@@ -118,6 +159,12 @@
     ],
     "firebase/functions/lib/events/create_event.dart": ["createEvent"],
     "firebase/functions/lib/events/event_ended.dart": ["eventEnded"],
+    "firebase/functions/lib/events/live_meetings/agora_stt_api.dart": [
+      "eventEnded",
+      "LiveMeetingOnWrite",
+      "GetMeetingJoinInfo",
+      "GetBreakoutRoomJoinInfo"
+    ],
     "firebase/functions/lib/events/join_event.dart": ["joinEvent"],
     "firebase/functions/lib/events/notifications/email_event_reminder.dart": [
       "EmailEventReminder"
@@ -153,7 +200,11 @@
       "GetBreakoutRoomJoinInfo",
       "GetMeetingJoinInfo",
       "KickParticipant",
-      "VoteToKick"
+      "VoteToKick",
+      "eventEnded",
+      "endMeetingForAll",
+      "ScheduledEndMeeting",
+      "LiveMeetingOnWrite"
     ],
     "firebase/functions/lib/events/live_meetings/create_live_stream.dart": [
       "CreateLiveStream"
@@ -165,7 +216,22 @@
       "GetMeetingPollData"
     ],
     "firebase/functions/lib/events/live_meetings/get_meeting_join_info.dart": [
-      "GetMeetingJoinInfo"
+      "GetMeetingJoinInfo",
+      "ScheduledEndMeeting"
+    ],
+    "firebase/functions/lib/events/live_meetings/end_meeting_for_all.dart": [
+      "endMeetingForAll"
+    ],
+    "firebase/functions/lib/events/live_meetings/scheduled_end_meeting.dart": [
+      "ScheduledEndMeeting"
+    ],
+    "firebase/functions/lib/events/live_meetings/end_meeting_core.dart": [
+      "endMeetingForAll",
+      "ScheduledEndMeeting"
+    ],
+    "firebase/functions/lib/events/live_meetings/stop_all_event_recordings.dart": [
+      "endMeetingForAll",
+      "ScheduledEndMeeting"
     ],
     "firebase/functions/lib/events/live_meetings/get_user_id_from_agora_id.dart": [
       "GetUserIdFromAgoraId"
@@ -208,14 +274,13 @@
       "AdvanceMeetingGuideAfterDelay"
     ],
     "firebase/functions/lib/events/live_meetings/breakouts/advance_meeting_guide_after_delay_server.dart": [
-      "AdvanceMeetingGuideAfterDelayServer"
+      "AdvanceMeetingGuideAfterDelayServer",
+      "AdvanceMeetingGuideAfterDelay",
+      "ParticipantAgendaItemDetailsOnWrite"
     ],
     "firebase/functions/lib/events/live_meetings/breakouts/assign_to_breakouts.dart": [
       "CheckAssignToBreakouts",
       "InitiateBreakouts"
-    ],
-    "firebase/functions/lib/events/live_meetings/breakouts/check_advance_meeting_guide.dart": [
-      "CheckAdvanceMeetingGuide"
     ],
     "firebase/functions/lib/events/live_meetings/breakouts/check_assign_to_breakouts.dart": [
       "CheckAssignToBreakouts"
@@ -232,6 +297,19 @@
     "firebase/functions/lib/events/live_meetings/breakouts/initiate_breakouts.dart": [
       "InitiateBreakouts"
     ],
+    "firebase/functions/lib/events/live_meetings/breakouts/on_participant_agenda_item_details.dart": [
+      "ParticipantAgendaItemDetailsOnWrite"
+    ],
+    "firebase/functions/lib/events/live_meetings/breakouts/on_live_meeting.dart": [
+      "LiveMeetingOnWrite"
+    ],
+    "firebase/functions/lib/events/live_meetings/breakouts/stop_breakout_session_recordings.dart": [
+      "LiveMeetingOnWrite",
+      "eventEnded"
+    ],
+    "firebase/functions/lib/events/live_meetings/breakouts/check_advance_meeting_guide.dart": [
+      "ParticipantAgendaItemDetailsOnWrite"
+    ],
     "firebase/functions/lib/events/live_meetings/breakouts/reassign_breakout_room.dart": [
       "ReassignBreakoutRoom"
     ],
@@ -246,6 +324,8 @@
       "EventOnUpdate",
       "EventOnCreate",
       "EventParticipantOnWrite",
+      "ParticipantAgendaItemDetailsOnWrite",
+      "LiveMeetingOnWrite",
       "DiscussionThreadOnDelete",
       "DiscussionThreadCommentOnCreate",
       "DiscussionThreadCommentOnDelete",
@@ -266,6 +346,8 @@
       "EventOnUpdate",
       "EventOnCreate",
       "EventParticipantOnWrite",
+      "ParticipantAgendaItemDetailsOnWrite",
+      "LiveMeetingOnWrite",
       "DiscussionThreadOnDelete",
       "CommunityMembershipOnCreate",
       "PartnerAgreementOnCreate",
@@ -273,6 +355,8 @@
       "TemplateOnCreate"
     ],
     "firebase/functions/lib/utils/infra/scheduled_functions.dart": [
+      "GetMeetingJoinInfo",
+      "ScheduledEndMeeting",
       "ExtendCloudTaskScheduler",
       "CheckAssignToBreakoutsServer",
       "CheckHostlessGoToBreakoutsServer",
@@ -287,7 +371,24 @@
     ],
     "firebase/functions/lib/utils/server_timestamp.dart": ["serverTimestamp"],
     "firebase/functions/lib/utils/share_link.dart": ["ShareLink"],
+    "firebase/functions/lib/utils/calendar_link_lib.dart": [
+      "endMeetingForAll",
+      "ScheduledEndMeeting",
+      "getCommunityCalendarLink",
+      "sendAnnouncement",
+      "eventEnded",
+      "resolveJoinRequest",
+      "sendEventMessage",
+      "TriggerEmailDigests",
+      "createEvent",
+      "joinEvent",
+      "EventOnUpdate",
+      "EventOnCreate",
+      "EmailEventReminder"
+    ],
     "firebase/functions/lib/utils/calendar_link_util.dart": [
+      "endMeetingForAll",
+      "ScheduledEndMeeting",
       "getCommunityCalendarLink",
       "sendAnnouncement",
       "eventEnded",
@@ -301,6 +402,8 @@
       "EmailEventReminder"
     ],
     "firebase/functions/lib/utils/email_templates.dart": [
+      "endMeetingForAll",
+      "ScheduledEndMeeting",
       "sendAnnouncement",
       "eventEnded",
       "resolveJoinRequest",
@@ -314,6 +417,8 @@
     ],
     "firebase/functions/lib/utils/ics_util.dart": ["CalendarFeedIcs"],
     "firebase/functions/lib/utils/notifications_utils.dart": [
+      "endMeetingForAll",
+      "ScheduledEndMeeting",
       "sendAnnouncement",
       "eventEnded",
       "sendEventMessage",
@@ -333,6 +438,8 @@
       "TemplateOnCreate"
     ],
     "firebase/functions/lib/utils/send_email_client.dart": [
+      "endMeetingForAll",
+      "ScheduledEndMeeting",
       "resolveJoinRequest",
       "TriggerEmailDigests",
       "createEvent",
@@ -346,6 +453,8 @@
       "unsubscribeFromCommunityNotifications"
     ],
     "firebase/functions/lib/utils/subscription_plan_util.dart": [
+      "endMeetingForAll",
+      "ScheduledEndMeeting",
       "createDonationCheckoutSession",
       "eventEnded",
       "getCommunityCapabilities",
@@ -360,6 +469,8 @@
       "EmailEventReminder"
     ],
     "firebase/functions/lib/utils/timezone_utils.dart": [
+      "endMeetingForAll",
+      "ScheduledEndMeeting",
       "ShareLink",
       "createEvent",
       "joinEvent",
@@ -397,6 +508,7 @@
       "TemplateOnCreate"
     ],
     "request": [
+      "AdvanceMeetingGuideAfterDelay",
       "CalendarFeedIcs",
       "CalendarFeedRss",
       "CheckAssignToBreakoutsServer",
@@ -404,7 +516,9 @@
       "EmailEventReminder",
       "ExtendCloudTaskScheduler",
       "MuxWebhooks",
-      "ShareLink"
+      "ScheduledEndMeeting",
+      "ShareLink",
+      "ServeIndex"
     ],
     "helperdbpubsub": [
       "downloadRecording",
@@ -414,7 +528,6 @@
       "UpdateLiveStreamParticipantCount"
     ],
     "oncall1": [
-      "CheckAdvanceMeetingGuide",
       "CheckAssignToBreakouts",
       "CheckHostlessGoToBreakouts",
       "sendAnnouncement",
@@ -424,6 +537,7 @@
       "updateMembership",
       "VoteToKick",
       "eventEnded",
+      "endMeetingForAll",
       "getCommunityCalendarLink",
       "InitiateBreakouts"
     ],
@@ -465,6 +579,21 @@
       "createStripeConnectedAccount",
       "createDonationCheckoutSession",
       "CreateSubscriptionCheckoutSession"
+    ],
+    "onfirestore": [
+      "EventOnCreate",
+      "EventOnUpdate",
+      "EventParticipantOnWrite",
+      "ParticipantAgendaItemDetailsOnWrite",
+      "DiscussionThreadOnDelete",
+      "DiscussionThreadCommentOnCreate",
+      "DiscussionThreadCommentOnUpdate",
+      "DiscussionThreadCommentOnDelete",
+      "CommunityOnCreate",
+      "CommunityMembershipOnCreate",
+      "PartnerAgreementOnCreate",
+      "PartnerAgreementOnUpdate",
+      "TemplateOnCreate"
     ]
   }
 }

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_linkify/flutter_linkify.dart';
 import 'package:client/features/chat/data/providers/chat_model.dart';
+import 'package:client/features/events/features/event_page/data/providers/event_permissions_provider.dart';
 import 'package:client/features/events/features/event_page/data/providers/event_provider.dart';
 import 'package:client/features/events/features/event_page/presentation/event_tabs_model.dart';
 import 'package:client/features/events/features/live_meeting/presentation/widgets/hostless_meeting_info.dart';
@@ -33,7 +34,6 @@ import 'package:client/core/utils/platform_utils.dart';
 import 'package:data_models/cloud_functions/requests.dart';
 import 'package:data_models/user_input/chat.dart';
 import 'package:data_models/events/live_meetings/live_meeting.dart';
-import 'package:data_models/community/membership.dart';
 import 'package:provider/provider.dart';
 import 'package:client/core/localization/localization_helper.dart';
 
@@ -53,7 +53,7 @@ class LiveMeetingDesktopLayoutState extends State<LiveMeetingDesktopLayout> {
       key: ObjectKey(liveMeetingProvider.getCurrentMeetingJoinInfo()),
       entryFrom: '_buildConferenceRoomWrapper.build',
       stream: liveMeetingProvider.getCurrentMeetingJoinInfo()!.asStream(),
-      loadingMessage: 'Loading room. Please wait...',
+      loadingMessage: context.l10n.loadingRoomPleaseWait,
       builder: (_, response) {
         if (liveMeetingProvider.activeUiState == MeetingUiState.breakoutRoom) {
           return RefreshKeyWidget(
@@ -94,6 +94,7 @@ class LiveMeetingDesktopLayoutState extends State<LiveMeetingDesktopLayout> {
         child = _buildMeetingLoading();
         break;
     }
+    // ignore: hardcoded_string -- widget key, not user-visible
     child = GlobalKeyedSubtree(label: 'primary-content', child: child);
 
     return Column(
@@ -244,11 +245,12 @@ class _FloatingChatDisplayState extends State<FloatingChatDisplay> {
 
   StreamSubscription? _onNewMessageSubscription;
   StreamSubscription? _onMainMeetingNewMessageSubscription;
+  ChatModel? _mainMeetingChatModel;
 
   void _onNewMessage(ChatMessage newMessage, {bool onlyShowBroadcast = false}) {
-    final snapshotIsAdmin =
-        newMessage.membershipStatusSnapshot?.isAdmin ?? false;
-    final isBroadcast = (newMessage.broadcast ?? false) && snapshotIsAdmin;
+    final isBroadcast = EventPermissionsProvider.read(context)
+            ?.isAuthorizedBroadcast(newMessage) ??
+        false;
     final floatMessage = !onlyShowBroadcast || isBroadcast;
     if (floatMessage) {
       setState(() => _floatingMessages[newMessage.id!] = newMessage);
@@ -277,13 +279,18 @@ class _FloatingChatDisplayState extends State<FloatingChatDisplay> {
         );
 
     if (liveMeetingProvider.isInBreakout) {
+      // Context ChatModel is the breakout's; main chat needs its own.
+      _mainMeetingChatModel = ChatModel(
+        communityProvider: CommunityProvider.read(context),
+        parentPath: EventProvider.read(context).event.fullPath,
+      )..initialize();
       _onMainMeetingNewMessageSubscription =
-          context.read<ChatModel>().newMessages?.listen(
-                (message) => _onNewMessage(
-                  message,
-                  onlyShowBroadcast: true,
-                ),
-              );
+          _mainMeetingChatModel!.newMessages?.listen(
+        (message) => _onNewMessage(
+          message,
+          onlyShowBroadcast: true,
+        ),
+      );
     }
   }
 
@@ -291,6 +298,7 @@ class _FloatingChatDisplayState extends State<FloatingChatDisplay> {
   void dispose() {
     _onNewMessageSubscription?.cancel();
     _onMainMeetingNewMessageSubscription?.cancel();
+    _mainMeetingChatModel?.dispose();
     super.dispose();
   }
 
@@ -449,7 +457,7 @@ class RefreshableBreakoutRoom extends StatefulWidget {
 class _RefreshableBreakoutRoomState extends State<RefreshableBreakoutRoom> {
   Widget _buildWaitingRoomTextWidget() {
     return HeightConstrainedText(
-      'You are in the waiting room.',
+      context.l10n.youAreInWaitingRoom,
       textAlign: TextAlign.center,
       style: Theme.of(context).textTheme.titleMedium?.copyWith(
             color: Theme.of(context).primaryColor,
@@ -496,7 +504,7 @@ class _RefreshableBreakoutRoomState extends State<RefreshableBreakoutRoom> {
       entryFrom: '_RefreshableBreakoutRoomState.build',
       stream: Provider.of<LiveMeetingProvider>(context)
           .breakoutRoomLiveMeetingStream,
-      loadingMessage: 'Loading breakout room. Please wait...',
+      loadingMessage: context.l10n.loadingBreakoutRoomPleaseWait,
       builder: (context, __) {
         if (liveMeetingProvider.currentBreakoutRoomId ==
             breakoutsWaitingRoomId) {
@@ -527,7 +535,7 @@ class EnterMeetingScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 HeightConstrainedText(
-                  'Welcome! Click here to enter the event:',
+                  context.l10n.welcomeClickToEnterEvent,
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
@@ -555,10 +563,14 @@ class BreakoutStatusInformation extends StatelessWidget {
   Widget build(BuildContext context) {
     final liveMeetingProvider = LiveMeetingProvider.watch(context);
 
+    // Check if breakouts are active without the user being present;
+    // This is used to determine if the user should be prompted to join a breakout room,
+    // or if they are waiting for one to start.
     final breakoutsAreActiveWithoutUser = liveMeetingProvider.breakoutsActive &&
         !liveMeetingProvider.assignedBreakoutRoomIsLoading &&
         !liveMeetingProvider.shouldBeInBreakout &&
-        !liveMeetingProvider.userLeftBreakouts;
+        (!liveMeetingProvider.userLeftBreakouts ||
+            liveMeetingProvider.breakoutTransitionTimedOut);
 
     final breakoutsPending = [
           BreakoutRoomStatus.pending,
@@ -595,7 +607,8 @@ class BreakoutStatusInformation extends StatelessWidget {
 
           // If the scheduled time has passed, status is not pending, or countdown is unreasonably long, show "Generating" instead of a countdown
           if (breakoutRoomRemainingTime.isNegative ||
-              breakoutSession?.breakoutRoomStatus != BreakoutRoomStatus.pending ||
+              breakoutSession?.breakoutRoomStatus !=
+                  BreakoutRoomStatus.pending ||
               breakoutRoomRemainingTime > maxReasonableCountdown) {
             breakoutRoomRemainingTime = Duration.zero;
           }
@@ -650,10 +663,11 @@ class BreakoutStatusInformation extends StatelessWidget {
           ),
           SizedBox(width: 10),
           ActionButton(
-            text: 'JOIN',
+            text: context.l10n.joinUppercase,
             height: 45,
             onPressed: () async {
               final event = context.read<EventProvider>().event;
+              final liveMeetingProvider = context.read<LiveMeetingProvider>();
 
               await alertOnError(
                 context,
@@ -665,6 +679,10 @@ class BreakoutStatusInformation extends StatelessWidget {
                   ),
                 ),
               );
+
+              // Clears any prior leave/timeout state so currentBreakoutRoomId falls back to
+              // the (possibly pre-existing) assignedBreakoutRoomId, not stuck as null.
+              liveMeetingProvider.enterBreakoutRoom();
             },
           ),
         ],

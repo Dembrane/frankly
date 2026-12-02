@@ -6,12 +6,6 @@ import { resolve } from 'node:path';
 const defaultRegion = 'us-central1';
 const defaultInput = resolve('firebase.json');
 const defaultOutput = resolve('firebase.generated.json');
-const rewriteFunctionIds = new Set([
-  'ShareLink',
-  'CalendarFeedIcs',
-  'CalendarFeedRss',
-  'ServeIndex',
-]);
 
 function parseArgs(argv) {
   const options = {
@@ -51,7 +45,10 @@ function withFunctionRegion(rewrites, region) {
       typeof rewrite.function === 'string'
         ? rewrite.function
         : rewrite.function?.functionId;
-    if (!rewriteFunctionIds.has(functionTarget)) {
+    // Every function-backed rewrite (ShareLink, calendar feeds, the /api/*
+    // same-origin callables and the ServeIndex catch-all) must name the region
+    // the functions are deployed to, or Hosting looks for them in us-central1.
+    if (typeof functionTarget !== 'string' || functionTarget.length === 0) {
       return rewrite;
     }
 

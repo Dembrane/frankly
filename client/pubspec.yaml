@@ -30,12 +30,11 @@ dependencies:
   data_models:
     path: ../data_models
   numberpicker: ^2.1.2
-  agora_rtc_engine:
-    git:
-      url: https://github.com/berkmancenter/Agora-Flutter-SDK.git
+  agora_rtc_engine: 6.6.4
   firebase_auth: ^4.17.7
   firebase_core: ^2.26.0
   firebase_database: ^10.4.8
+  firebase_storage: ^11.6.0
   cloud_firestore: ^4.15.7
   cloud_functions_web: ^4.7.1
   cloud_functions: ^4.6.7
@@ -100,6 +99,7 @@ dependencies:
   flutter_colorpicker: ^1.1.0
 
 dev_dependencies:
+  analyzer: ^6.4.1
   build_runner: ^2.3.3
   flutter_driver:
     sdk: flutter

@@ -30,6 +30,7 @@ jobs:
               - 'client/**'
               - 'firebase.json'
               - 'scripts/render-firebase-config.mjs'
+              - 'scripts/validate-client-config.mjs'
 
   build_and_deploy_preview:
     name: Build & Deploy Preview
@@ -58,13 +59,9 @@ jobs:
       - name: Install Dependencies
         run: flutter pub get
 
-      - name: Update Product Version
-        run: |
-          sed -i 's/__VERSION__/${{ github.sha }}/g' ${{ github.workspace }}/client/web/index.html
-
-      - name: Update Google Auth Client ID
-        run: |
-          sed -i 's/__GOOGLE_ID__/${{ secrets.GOOGLE_SIGN_IN_ID }}/g' ${{ github.workspace }}/client/web/index.html
+      # __VERSION__ and __GOOGLE_ID__ in index.html are filled in by the
+      # functions deploy (ServeIndex serves every HTML page; Hosting ignores the
+      # built index.html), so there is nothing to substitute here.
 
       - name: Create .env file
         uses: SpicyPizza/create-envfile@v2.0
@@ -86,6 +83,8 @@ jobs:
           envkey_ENABLE_DEV_ADMIN_SETTINGS: true
           envkey_ENABLE_TRACE_LOG: true
           envkey_AGORA_APP_ID: ${{ secrets.AGORA_APP_ID }}
+          envkey_AGORA_AREA: ${{ secrets.AGORA_AREA || 'GLOBAL' }}
+          envkey_MEDIA_UPLOAD_PROVIDER: ${{ secrets.MEDIA_UPLOAD_PROVIDER || 'cloudinary' }}
           envkey_APP_NAME: Frankly
           envkey_APP_URL: https://app.frankly.org
           envkey_TERMS_URL: https://frankly.org/terms
@@ -105,12 +104,15 @@ jobs:
           envkey_CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
           envkey_LINK_PREVIEW_API_KEY: ${{ secrets.LINK_PREVIEW_API_KEY }}
           envkey_SUPPORT_EMAIL: ${{ secrets.SUPPORT_EMAIL }}
+          envkey_BYPASS_EMAIL_VERIFICATION: ${{ secrets.BYPASS_EMAIL_VERIFICATION }}
+
+      - name: Validate client configuration
+        working-directory: ${{ github.workspace }}
+        run: node scripts/validate-client-config.mjs .env
 
       - name: Build App
         id: build_app
-        run: |
-          node "${{ github.workspace }}/scripts/validate-client-config.mjs" "${{ github.workspace }}/.env"
-          flutter build web --release --web-renderer html -t lib/main.dart --dart-define-from-file=${{ github.workspace }}/.env
+        run: flutter build web --release --web-renderer html -t lib/main.dart --dart-define-from-file=${{ github.workspace }}/.env
 
       - name: Render Firebase hosting config
         working-directory: ${{ github.workspace }}

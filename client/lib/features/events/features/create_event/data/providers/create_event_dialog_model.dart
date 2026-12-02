@@ -223,15 +223,13 @@ class CreateEventDialogModel with ChangeNotifier {
     _event = _event.copyWith(
       communityId: communityProvider.communityId,
       templateId: selectedTemplate?.id ?? defaultTemplateId,
-      title: _event.title ?? selectedTemplate?.title ?? 'My Custom Event',
+      title: _event.title ??
+          selectedTemplate?.title ??
+          appLocalizationService.getLocalization().myCustomEvent,
       description: _event.description ?? selectedTemplate?.description ?? '',
       image:
           _event.image ?? selectedTemplate?.image ?? generateRandomImageUrl(),
       minParticipants: _event.minParticipants ?? Event.defaultMinParticipants,
-      maxParticipants: _event.maxParticipants ??
-          (eventType == EventType.hosted
-              ? Event.defaultMaxParticipants
-              : Event.defaultMaxParticipantsInHostlessEvent),
       isLocked: false,
       agendaItems: agendaItems,
       preEventCardData:
@@ -299,11 +297,7 @@ class CreateEventDialogModel with ChangeNotifier {
     }
 
     if (_eventTypeWhenEventWasCreated != _event.eventType) {
-      _event = _event.copyWith(
-        maxParticipants: _event.eventType == EventType.hosted
-            ? Event.defaultMaxParticipants
-            : Event.defaultMaxParticipantsInHostlessEvent,
-      );
+      _event = _event.copyWith(maxParticipants: null);
 
       if (_event.eventType == EventType.livestream &&
           _event.liveStreamInfo == null) {

@@ -25,7 +25,7 @@ function runRenderer(input, region) {
   }
 }
 
-test('renders regional targets for all Firebase Hosting function rewrites', () => {
+test('renders regional targets for every function-backed Hosting rewrite', () => {
   const rendered = runRenderer(
     {
       hosting: {
@@ -33,6 +33,7 @@ test('renders regional targets for all Firebase Hosting function rewrites', () =
           { source: '/share/**', function: 'ShareLink' },
           { source: '/space/*/ics', function: 'CalendarFeedIcs' },
           { source: '/space/*/rss', function: 'CalendarFeedRss' },
+          { source: '/api/createEvent', function: 'createEvent' },
           { source: '**', function: 'ServeIndex' },
           { source: '/static/**', destination: '/index.html' },
         ],
@@ -41,14 +42,15 @@ test('renders regional targets for all Firebase Hosting function rewrites', () =
     '  europe-west1  ',
   );
 
-  const functions = rendered.hosting.rewrites.slice(0, 4).map((rewrite) => rewrite.function);
+  const functions = rendered.hosting.rewrites.slice(0, 5).map((rewrite) => rewrite.function);
   assert.deepEqual(functions, [
     { functionId: 'ShareLink', region: 'europe-west1' },
     { functionId: 'CalendarFeedIcs', region: 'europe-west1' },
     { functionId: 'CalendarFeedRss', region: 'europe-west1' },
+    { functionId: 'createEvent', region: 'europe-west1' },
     { functionId: 'ServeIndex', region: 'europe-west1' },
   ]);
-  assert.deepEqual(rendered.hosting.rewrites[4], {
+  assert.deepEqual(rendered.hosting.rewrites[5], {
     source: '/static/**',
     destination: '/index.html',
   });
@@ -64,4 +66,39 @@ test('uses us-central1 when the supplied region is blank', () => {
     functionId: 'ServeIndex',
     region: 'us-central1',
   });
+});
+
+test('re-renders an already regional rewrite with the new region', () => {
+  const rendered = runRenderer(
+    {
+      hosting: {
+        rewrites: [
+          { source: '**', function: { functionId: 'ServeIndex', region: 'us-central1' } },
+        ],
+      },
+    },
+    'europe-west1',
+  );
+
+  assert.deepEqual(rendered.hosting.rewrites[0].function, {
+    functionId: 'ServeIndex',
+    region: 'europe-west1',
+  });
+});
+
+test('renders the checked-in firebase.json without dropping any rewrite', () => {
+  const source = JSON.parse(readFileSync(resolve('firebase.json'), 'utf8'));
+  const rendered = runRenderer(source, 'europe-west1');
+
+  assert.equal(rendered.hosting.rewrites.length, source.hosting.rewrites.length);
+  for (const [index, rewrite] of source.hosting.rewrites.entries()) {
+    if (rewrite.function) {
+      assert.deepEqual(rendered.hosting.rewrites[index].function, {
+        functionId: rewrite.function,
+        region: 'europe-west1',
+      });
+    } else {
+      assert.deepEqual(rendered.hosting.rewrites[index], rewrite);
+    }
+  }
 });

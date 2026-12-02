@@ -1,4 +1,3 @@
-import 'package:data_models/cloud_functions/requests.dart';
 import 'package:data_models/events/event.dart';
 import 'package:functions/events/notifications/event_emails.dart';
 import 'package:functions/utils/infra/firebase_auth_utils.dart';
@@ -43,6 +42,7 @@ void main() {
     );
 
     verifyNever(
-        () => sender.sendEmail(any(), transaction: any(named: 'transaction')));
+      () => sender.sendEmail(any(), transaction: any(named: 'transaction')),
+    );
   });
 }

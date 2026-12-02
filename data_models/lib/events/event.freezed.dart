@@ -60,7 +60,11 @@ mixin _$Event {
   EventSettings? get eventSettings => throw _privateConstructorUsedError;
   int get durationInMinutes => throw _privateConstructorUsedError;
 
-  /// Echo/Dembrane project that should receive this event's anonymous recording.
+  /// Set server-side when the meeting is ended (manually or auto-end).
+  @JsonKey(fromJson: dateTimeFromTimestamp, toJson: timestampFromDateTime)
+  DateTime? get endedAt => throw _privateConstructorUsedError;
+
+  /// Echo/Dembrane project that should receive this event's recording.
   String? get dembraneProjectId => throw _privateConstructorUsedError;
 
   /// ID used to tie meetings back to external communities
@@ -133,6 +137,8 @@ abstract class $EventCopyWith<$Res> {
       PrePostCard? postEventCardData,
       EventSettings? eventSettings,
       int durationInMinutes,
+      @JsonKey(fromJson: dateTimeFromTimestamp, toJson: timestampFromDateTime)
+      DateTime? endedAt,
       String? dembraneProjectId,
       String? externalCommunityId,
       String? externalCommunityStatus,
@@ -189,6 +195,7 @@ class _$EventCopyWithImpl<$Res, $Val extends Event>
     Object? postEventCardData = freezed,
     Object? eventSettings = freezed,
     Object? durationInMinutes = null,
+    Object? endedAt = freezed,
     Object? dembraneProjectId = freezed,
     Object? externalCommunityId = freezed,
     Object? externalCommunityStatus = freezed,
@@ -306,6 +313,10 @@ class _$EventCopyWithImpl<$Res, $Val extends Event>
           ? _value.durationInMinutes
           : durationInMinutes // ignore: cast_nullable_to_non_nullable
               as int,
+      endedAt: freezed == endedAt
+          ? _value.endedAt
+          : endedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
       dembraneProjectId: freezed == dembraneProjectId
           ? _value.dembraneProjectId
           : dembraneProjectId // ignore: cast_nullable_to_non_nullable
@@ -453,6 +464,8 @@ abstract class _$$_EventCopyWith<$Res> implements $EventCopyWith<$Res> {
       PrePostCard? postEventCardData,
       EventSettings? eventSettings,
       int durationInMinutes,
+      @JsonKey(fromJson: dateTimeFromTimestamp, toJson: timestampFromDateTime)
+      DateTime? endedAt,
       String? dembraneProjectId,
       String? externalCommunityId,
       String? externalCommunityStatus,
@@ -511,6 +524,7 @@ class __$$_EventCopyWithImpl<$Res> extends _$EventCopyWithImpl<$Res, _$_Event>
     Object? postEventCardData = freezed,
     Object? eventSettings = freezed,
     Object? durationInMinutes = null,
+    Object? endedAt = freezed,
     Object? dembraneProjectId = freezed,
     Object? externalCommunityId = freezed,
     Object? externalCommunityStatus = freezed,
@@ -628,6 +642,10 @@ class __$$_EventCopyWithImpl<$Res> extends _$EventCopyWithImpl<$Res, _$_Event>
           ? _value.durationInMinutes
           : durationInMinutes // ignore: cast_nullable_to_non_nullable
               as int,
+      endedAt: freezed == endedAt
+          ? _value.endedAt
+          : endedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
       dembraneProjectId: freezed == dembraneProjectId
           ? _value.dembraneProjectId
           : dembraneProjectId // ignore: cast_nullable_to_non_nullable
@@ -698,6 +716,8 @@ class _$_Event extends _Event {
       this.postEventCardData,
       this.eventSettings,
       this.durationInMinutes = 60,
+      @JsonKey(fromJson: dateTimeFromTimestamp, toJson: timestampFromDateTime)
+      this.endedAt,
       this.dembraneProjectId,
       this.externalCommunityId,
       this.externalCommunityStatus,
@@ -780,7 +800,12 @@ class _$_Event extends _Event {
   @JsonKey()
   final int durationInMinutes;
 
-  /// Echo/Dembrane project that should receive this event's anonymous recording.
+  /// Set server-side when the meeting is ended (manually or auto-end).
+  @override
+  @JsonKey(fromJson: dateTimeFromTimestamp, toJson: timestampFromDateTime)
+  final DateTime? endedAt;
+
+  /// Echo/Dembrane project that should receive this event's recording.
   @override
   final String? dembraneProjectId;
 
@@ -817,7 +842,7 @@ class _$_Event extends _Event {
 
   @override
   String toString() {
-    return 'Event(id: $id, status: $status, nullableEventType: $nullableEventType, collectionPath: $collectionPath, communityId: $communityId, templateId: $templateId, creatorId: $creatorId, prerequisiteTemplateId: $prerequisiteTemplateId, creatorDisplayName: $creatorDisplayName, createdDate: $createdDate, scheduledTime: $scheduledTime, scheduledTimeZone: $scheduledTimeZone, title: $title, description: $description, image: $image, isPublic: $isPublic, minParticipants: $minParticipants, maxParticipants: $maxParticipants, agendaItems: $agendaItems, waitingRoomInfo: $waitingRoomInfo, breakoutRoomDefinition: $breakoutRoomDefinition, isLocked: $isLocked, liveStreamInfo: $liveStreamInfo, preEventCardData: $preEventCardData, postEventCardData: $postEventCardData, eventSettings: $eventSettings, durationInMinutes: $durationInMinutes, dembraneProjectId: $dembraneProjectId, externalCommunityId: $externalCommunityId, externalCommunityStatus: $externalCommunityStatus, participantCountEstimate: $participantCountEstimate, presentParticipantCountEstimate: $presentParticipantCountEstimate, registrationCount: $registrationCount, breakoutMatchIdsToRecord: $breakoutMatchIdsToRecord)';
+    return 'Event(id: $id, status: $status, nullableEventType: $nullableEventType, collectionPath: $collectionPath, communityId: $communityId, templateId: $templateId, creatorId: $creatorId, prerequisiteTemplateId: $prerequisiteTemplateId, creatorDisplayName: $creatorDisplayName, createdDate: $createdDate, scheduledTime: $scheduledTime, scheduledTimeZone: $scheduledTimeZone, title: $title, description: $description, image: $image, isPublic: $isPublic, minParticipants: $minParticipants, maxParticipants: $maxParticipants, agendaItems: $agendaItems, waitingRoomInfo: $waitingRoomInfo, breakoutRoomDefinition: $breakoutRoomDefinition, isLocked: $isLocked, liveStreamInfo: $liveStreamInfo, preEventCardData: $preEventCardData, postEventCardData: $postEventCardData, eventSettings: $eventSettings, durationInMinutes: $durationInMinutes, endedAt: $endedAt, dembraneProjectId: $dembraneProjectId, externalCommunityId: $externalCommunityId, externalCommunityStatus: $externalCommunityStatus, participantCountEstimate: $participantCountEstimate, presentParticipantCountEstimate: $presentParticipantCountEstimate, registrationCount: $registrationCount, breakoutMatchIdsToRecord: $breakoutMatchIdsToRecord)';
   }
 
   @override
@@ -875,6 +900,7 @@ class _$_Event extends _Event {
                 other.eventSettings == eventSettings) &&
             (identical(other.durationInMinutes, durationInMinutes) ||
                 other.durationInMinutes == durationInMinutes) &&
+            (identical(other.endedAt, endedAt) || other.endedAt == endedAt) &&
             (identical(other.dembraneProjectId, dembraneProjectId) ||
                 other.dembraneProjectId == dembraneProjectId) &&
             (identical(other.externalCommunityId, externalCommunityId) ||
@@ -926,6 +952,7 @@ class _$_Event extends _Event {
         postEventCardData,
         eventSettings,
         durationInMinutes,
+        endedAt,
         dembraneProjectId,
         externalCommunityId,
         externalCommunityStatus,
@@ -985,6 +1012,8 @@ abstract class _Event extends Event {
       final PrePostCard? postEventCardData,
       final EventSettings? eventSettings,
       final int durationInMinutes,
+      @JsonKey(fromJson: dateTimeFromTimestamp, toJson: timestampFromDateTime)
+      final DateTime? endedAt,
       final String? dembraneProjectId,
       final String? externalCommunityId,
       final String? externalCommunityStatus,
@@ -1063,7 +1092,12 @@ abstract class _Event extends Event {
   int get durationInMinutes;
   @override
 
-  /// Echo/Dembrane project that should receive this event's anonymous recording.
+  /// Set server-side when the meeting is ended (manually or auto-end).
+  @JsonKey(fromJson: dateTimeFromTimestamp, toJson: timestampFromDateTime)
+  DateTime? get endedAt;
+  @override
+
+  /// Echo/Dembrane project that should receive this event's recording.
   String? get dembraneProjectId;
   @override
 
@@ -1121,6 +1155,8 @@ mixin _$EventSettings {
   bool? get alwaysTranscribe => throw _privateConstructorUsedError;
   bool? get enablePrerequisites => throw _privateConstructorUsedError;
   bool? get agendaPreview => throw _privateConstructorUsedError;
+  bool? get autoEndMeeting => throw _privateConstructorUsedError;
+  int? get autoEndGracePeriodMinutes => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -1146,7 +1182,9 @@ abstract class $EventSettingsCopyWith<$Res> {
       bool? alwaysRecord,
       bool? alwaysTranscribe,
       bool? enablePrerequisites,
-      bool? agendaPreview});
+      bool? agendaPreview,
+      bool? autoEndMeeting,
+      int? autoEndGracePeriodMinutes});
 }
 
 /// @nodoc
@@ -1174,6 +1212,8 @@ class _$EventSettingsCopyWithImpl<$Res, $Val extends EventSettings>
     Object? alwaysTranscribe = freezed,
     Object? enablePrerequisites = freezed,
     Object? agendaPreview = freezed,
+    Object? autoEndMeeting = freezed,
+    Object? autoEndGracePeriodMinutes = freezed,
   }) {
     return _then(_value.copyWith(
       reminderEmails: freezed == reminderEmails
@@ -1224,6 +1264,14 @@ class _$EventSettingsCopyWithImpl<$Res, $Val extends EventSettings>
           ? _value.agendaPreview
           : agendaPreview // ignore: cast_nullable_to_non_nullable
               as bool?,
+      autoEndMeeting: freezed == autoEndMeeting
+          ? _value.autoEndMeeting
+          : autoEndMeeting // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      autoEndGracePeriodMinutes: freezed == autoEndGracePeriodMinutes
+          ? _value.autoEndGracePeriodMinutes
+          : autoEndGracePeriodMinutes // ignore: cast_nullable_to_non_nullable
+              as int?,
     ) as $Val);
   }
 }
@@ -1248,7 +1296,9 @@ abstract class _$$_EventSettingsCopyWith<$Res>
       bool? alwaysRecord,
       bool? alwaysTranscribe,
       bool? enablePrerequisites,
-      bool? agendaPreview});
+      bool? agendaPreview,
+      bool? autoEndMeeting,
+      int? autoEndGracePeriodMinutes});
 }
 
 /// @nodoc
@@ -1274,6 +1324,8 @@ class __$$_EventSettingsCopyWithImpl<$Res>
     Object? alwaysTranscribe = freezed,
     Object? enablePrerequisites = freezed,
     Object? agendaPreview = freezed,
+    Object? autoEndMeeting = freezed,
+    Object? autoEndGracePeriodMinutes = freezed,
   }) {
     return _then(_$_EventSettings(
       reminderEmails: freezed == reminderEmails
@@ -1324,6 +1376,14 @@ class __$$_EventSettingsCopyWithImpl<$Res>
           ? _value.agendaPreview
           : agendaPreview // ignore: cast_nullable_to_non_nullable
               as bool?,
+      autoEndMeeting: freezed == autoEndMeeting
+          ? _value.autoEndMeeting
+          : autoEndMeeting // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      autoEndGracePeriodMinutes: freezed == autoEndGracePeriodMinutes
+          ? _value.autoEndGracePeriodMinutes
+          : autoEndGracePeriodMinutes // ignore: cast_nullable_to_non_nullable
+              as int?,
     ));
   }
 }
@@ -1343,7 +1403,9 @@ class _$_EventSettings implements _EventSettings {
       this.alwaysRecord,
       this.alwaysTranscribe,
       this.enablePrerequisites,
-      this.agendaPreview});
+      this.agendaPreview,
+      this.autoEndMeeting,
+      this.autoEndGracePeriodMinutes});
 
   factory _$_EventSettings.fromJson(Map<String, dynamic> json) =>
       _$$_EventSettingsFromJson(json);
@@ -1374,10 +1436,14 @@ class _$_EventSettings implements _EventSettings {
   final bool? enablePrerequisites;
   @override
   final bool? agendaPreview;
+  @override
+  final bool? autoEndMeeting;
+  @override
+  final int? autoEndGracePeriodMinutes;
 
   @override
   String toString() {
-    return 'EventSettings(reminderEmails: $reminderEmails, chat: $chat, showChatMessagesInRealTime: $showChatMessagesInRealTime, talkingTimer: $talkingTimer, defaultStageView: $defaultStageView, enableBreakoutsByCategory: $enableBreakoutsByCategory, allowMultiplePeopleOnStage: $allowMultiplePeopleOnStage, showSmartMatchingForBreakouts: $showSmartMatchingForBreakouts, alwaysRecord: $alwaysRecord, alwaysTranscribe: $alwaysTranscribe, enablePrerequisites: $enablePrerequisites, agendaPreview: $agendaPreview)';
+    return 'EventSettings(reminderEmails: $reminderEmails, chat: $chat, showChatMessagesInRealTime: $showChatMessagesInRealTime, talkingTimer: $talkingTimer, defaultStageView: $defaultStageView, enableBreakoutsByCategory: $enableBreakoutsByCategory, allowMultiplePeopleOnStage: $allowMultiplePeopleOnStage, showSmartMatchingForBreakouts: $showSmartMatchingForBreakouts, alwaysRecord: $alwaysRecord, alwaysTranscribe: $alwaysTranscribe, enablePrerequisites: $enablePrerequisites, agendaPreview: $agendaPreview, autoEndMeeting: $autoEndMeeting, autoEndGracePeriodMinutes: $autoEndGracePeriodMinutes)';
   }
 
   @override
@@ -1396,8 +1462,7 @@ class _$_EventSettings implements _EventSettings {
                 other.talkingTimer == talkingTimer) &&
             (identical(other.defaultStageView, defaultStageView) ||
                 other.defaultStageView == defaultStageView) &&
-            (identical(other.enableBreakoutsByCategory,
-                    enableBreakoutsByCategory) ||
+            (identical(other.enableBreakoutsByCategory, enableBreakoutsByCategory) ||
                 other.enableBreakoutsByCategory == enableBreakoutsByCategory) &&
             (identical(other.allowMultiplePeopleOnStage,
                     allowMultiplePeopleOnStage) ||
@@ -1414,7 +1479,12 @@ class _$_EventSettings implements _EventSettings {
             (identical(other.enablePrerequisites, enablePrerequisites) ||
                 other.enablePrerequisites == enablePrerequisites) &&
             (identical(other.agendaPreview, agendaPreview) ||
-                other.agendaPreview == agendaPreview));
+                other.agendaPreview == agendaPreview) &&
+            (identical(other.autoEndMeeting, autoEndMeeting) ||
+                other.autoEndMeeting == autoEndMeeting) &&
+            (identical(other.autoEndGracePeriodMinutes,
+                    autoEndGracePeriodMinutes) ||
+                other.autoEndGracePeriodMinutes == autoEndGracePeriodMinutes));
   }
 
   @JsonKey(ignore: true)
@@ -1432,7 +1502,9 @@ class _$_EventSettings implements _EventSettings {
       alwaysRecord,
       alwaysTranscribe,
       enablePrerequisites,
-      agendaPreview);
+      agendaPreview,
+      autoEndMeeting,
+      autoEndGracePeriodMinutes);
 
   @JsonKey(ignore: true)
   @override
@@ -1461,7 +1533,9 @@ abstract class _EventSettings implements EventSettings {
       final bool? alwaysRecord,
       final bool? alwaysTranscribe,
       final bool? enablePrerequisites,
-      final bool? agendaPreview}) = _$_EventSettings;
+      final bool? agendaPreview,
+      final bool? autoEndMeeting,
+      final int? autoEndGracePeriodMinutes}) = _$_EventSettings;
 
   factory _EventSettings.fromJson(Map<String, dynamic> json) =
       _$_EventSettings.fromJson;
@@ -1491,6 +1565,10 @@ abstract class _EventSettings implements EventSettings {
   bool? get enablePrerequisites;
   @override
   bool? get agendaPreview;
+  @override
+  bool? get autoEndMeeting;
+  @override
+  int? get autoEndGracePeriodMinutes;
   @override
   @JsonKey(ignore: true)
   _$$_EventSettingsCopyWith<_$_EventSettings> get copyWith =>
@@ -1782,7 +1860,14 @@ mixin _$Participant {
       throw _privateConstructorUsedError;
   @JsonKey(fromJson: dateTimeFromTimestamp, toJson: serverTimestampOrNull)
   DateTime? get mostRecentPresentTime => throw _privateConstructorUsedError;
+
+  /// Time the participant was first marked present in the live meeting. Set
+  /// once by the EventParticipantOnWrite function and never overwritten.
+  @JsonKey(fromJson: dateTimeFromTimestamp, toJson: timestampFromDateTime)
+  DateTime? get firstPresentTime => throw _privateConstructorUsedError;
   String? get zipCode => throw _privateConstructorUsedError;
+  String? get email => throw _privateConstructorUsedError;
+  String? get name => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -1816,7 +1901,11 @@ abstract class $ParticipantCopyWith<$Res> {
       List<BreakoutQuestion> breakoutRoomSurveyQuestions,
       @JsonKey(fromJson: dateTimeFromTimestamp, toJson: serverTimestampOrNull)
       DateTime? mostRecentPresentTime,
-      String? zipCode});
+      @JsonKey(fromJson: dateTimeFromTimestamp, toJson: timestampFromDateTime)
+      DateTime? firstPresentTime,
+      String? zipCode,
+      String? email,
+      String? name});
 }
 
 /// @nodoc
@@ -1848,7 +1937,10 @@ class _$ParticipantCopyWithImpl<$Res, $Val extends Participant>
     Object? joinParameters = freezed,
     Object? breakoutRoomSurveyQuestions = null,
     Object? mostRecentPresentTime = freezed,
+    Object? firstPresentTime = freezed,
     Object? zipCode = freezed,
+    Object? email = freezed,
+    Object? name = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -1915,9 +2007,21 @@ class _$ParticipantCopyWithImpl<$Res, $Val extends Participant>
           ? _value.mostRecentPresentTime
           : mostRecentPresentTime // ignore: cast_nullable_to_non_nullable
               as DateTime?,
+      firstPresentTime: freezed == firstPresentTime
+          ? _value.firstPresentTime
+          : firstPresentTime // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
       zipCode: freezed == zipCode
           ? _value.zipCode
           : zipCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      email: freezed == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String?,
+      name: freezed == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
               as String?,
     ) as $Val);
   }
@@ -1951,7 +2055,11 @@ abstract class _$$_ParticipantCopyWith<$Res>
       List<BreakoutQuestion> breakoutRoomSurveyQuestions,
       @JsonKey(fromJson: dateTimeFromTimestamp, toJson: serverTimestampOrNull)
       DateTime? mostRecentPresentTime,
-      String? zipCode});
+      @JsonKey(fromJson: dateTimeFromTimestamp, toJson: timestampFromDateTime)
+      DateTime? firstPresentTime,
+      String? zipCode,
+      String? email,
+      String? name});
 }
 
 /// @nodoc
@@ -1981,7 +2089,10 @@ class __$$_ParticipantCopyWithImpl<$Res>
     Object? joinParameters = freezed,
     Object? breakoutRoomSurveyQuestions = null,
     Object? mostRecentPresentTime = freezed,
+    Object? firstPresentTime = freezed,
     Object? zipCode = freezed,
+    Object? email = freezed,
+    Object? name = freezed,
   }) {
     return _then(_$_Participant(
       id: null == id
@@ -2048,9 +2159,21 @@ class __$$_ParticipantCopyWithImpl<$Res>
           ? _value.mostRecentPresentTime
           : mostRecentPresentTime // ignore: cast_nullable_to_non_nullable
               as DateTime?,
+      firstPresentTime: freezed == firstPresentTime
+          ? _value.firstPresentTime
+          : firstPresentTime // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
       zipCode: freezed == zipCode
           ? _value.zipCode
           : zipCode // ignore: cast_nullable_to_non_nullable
+              as String?,
+      email: freezed == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String?,
+      name: freezed == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
               as String?,
     ));
   }
@@ -2079,7 +2202,11 @@ class _$_Participant implements _Participant {
       this.breakoutRoomSurveyQuestions = const [],
       @JsonKey(fromJson: dateTimeFromTimestamp, toJson: serverTimestampOrNull)
       this.mostRecentPresentTime,
-      this.zipCode});
+      @JsonKey(fromJson: dateTimeFromTimestamp, toJson: timestampFromDateTime)
+      this.firstPresentTime,
+      this.zipCode,
+      this.email,
+      this.name});
 
   factory _$_Participant.fromJson(Map<String, dynamic> json) =>
       _$$_ParticipantFromJson(json);
@@ -2131,12 +2258,22 @@ class _$_Participant implements _Participant {
   @override
   @JsonKey(fromJson: dateTimeFromTimestamp, toJson: serverTimestampOrNull)
   final DateTime? mostRecentPresentTime;
+
+  /// Time the participant was first marked present in the live meeting. Set
+  /// once by the EventParticipantOnWrite function and never overwritten.
+  @override
+  @JsonKey(fromJson: dateTimeFromTimestamp, toJson: timestampFromDateTime)
+  final DateTime? firstPresentTime;
   @override
   final String? zipCode;
+  @override
+  final String? email;
+  @override
+  final String? name;
 
   @override
   String toString() {
-    return 'Participant(id: $id, communityId: $communityId, externalCommunityId: $externalCommunityId, templateId: $templateId, lastUpdatedTime: $lastUpdatedTime, createdDate: $createdDate, scheduledTime: $scheduledTime, status: $status, isPresent: $isPresent, availableForBreakoutSessionId: $availableForBreakoutSessionId, membershipStatus: $membershipStatus, currentBreakoutRoomId: $currentBreakoutRoomId, muteOverride: $muteOverride, joinParameters: $joinParameters, breakoutRoomSurveyQuestions: $breakoutRoomSurveyQuestions, mostRecentPresentTime: $mostRecentPresentTime, zipCode: $zipCode)';
+    return 'Participant(id: $id, communityId: $communityId, externalCommunityId: $externalCommunityId, templateId: $templateId, lastUpdatedTime: $lastUpdatedTime, createdDate: $createdDate, scheduledTime: $scheduledTime, status: $status, isPresent: $isPresent, availableForBreakoutSessionId: $availableForBreakoutSessionId, membershipStatus: $membershipStatus, currentBreakoutRoomId: $currentBreakoutRoomId, muteOverride: $muteOverride, joinParameters: $joinParameters, breakoutRoomSurveyQuestions: $breakoutRoomSurveyQuestions, mostRecentPresentTime: $mostRecentPresentTime, firstPresentTime: $firstPresentTime, zipCode: $zipCode, email: $email, name: $name)';
   }
 
   @override
@@ -2177,30 +2314,38 @@ class _$_Participant implements _Participant {
                 breakoutRoomSurveyQuestions) &&
             (identical(other.mostRecentPresentTime, mostRecentPresentTime) ||
                 other.mostRecentPresentTime == mostRecentPresentTime) &&
-            (identical(other.zipCode, zipCode) || other.zipCode == zipCode));
+            (identical(other.firstPresentTime, firstPresentTime) ||
+                other.firstPresentTime == firstPresentTime) &&
+            (identical(other.zipCode, zipCode) || other.zipCode == zipCode) &&
+            (identical(other.email, email) || other.email == email) &&
+            (identical(other.name, name) || other.name == name));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      id,
-      communityId,
-      externalCommunityId,
-      templateId,
-      lastUpdatedTime,
-      createdDate,
-      scheduledTime,
-      status,
-      isPresent,
-      availableForBreakoutSessionId,
-      membershipStatus,
-      currentBreakoutRoomId,
-      muteOverride,
-      const DeepCollectionEquality().hash(joinParameters),
-      const DeepCollectionEquality().hash(breakoutRoomSurveyQuestions),
-      mostRecentPresentTime,
-      zipCode);
+  int get hashCode => Object.hashAll([
+        runtimeType,
+        id,
+        communityId,
+        externalCommunityId,
+        templateId,
+        lastUpdatedTime,
+        createdDate,
+        scheduledTime,
+        status,
+        isPresent,
+        availableForBreakoutSessionId,
+        membershipStatus,
+        currentBreakoutRoomId,
+        muteOverride,
+        const DeepCollectionEquality().hash(joinParameters),
+        const DeepCollectionEquality().hash(breakoutRoomSurveyQuestions),
+        mostRecentPresentTime,
+        firstPresentTime,
+        zipCode,
+        email,
+        name
+      ]);
 
   @JsonKey(ignore: true)
   @override
@@ -2237,7 +2382,11 @@ abstract class _Participant implements Participant {
       final List<BreakoutQuestion> breakoutRoomSurveyQuestions,
       @JsonKey(fromJson: dateTimeFromTimestamp, toJson: serverTimestampOrNull)
       final DateTime? mostRecentPresentTime,
-      final String? zipCode}) = _$_Participant;
+      @JsonKey(fromJson: dateTimeFromTimestamp, toJson: timestampFromDateTime)
+      final DateTime? firstPresentTime,
+      final String? zipCode,
+      final String? email,
+      final String? name}) = _$_Participant;
 
   factory _Participant.fromJson(Map<String, dynamic> json) =
       _$_Participant.fromJson;
@@ -2286,7 +2435,17 @@ abstract class _Participant implements Participant {
   @JsonKey(fromJson: dateTimeFromTimestamp, toJson: serverTimestampOrNull)
   DateTime? get mostRecentPresentTime;
   @override
+
+  /// Time the participant was first marked present in the live meeting. Set
+  /// once by the EventParticipantOnWrite function and never overwritten.
+  @JsonKey(fromJson: dateTimeFromTimestamp, toJson: timestampFromDateTime)
+  DateTime? get firstPresentTime;
+  @override
   String? get zipCode;
+  @override
+  String? get email;
+  @override
+  String? get name;
   @override
   @JsonKey(ignore: true)
   _$$_ParticipantCopyWith<_$_Participant> get copyWith =>

@@ -25,13 +25,20 @@ jobs:
           filters: |
             client:
               - 'client/**'
+              # The /api callable rewrites the VM parity test checks against the
+              # client allowlist are here, so we need to test for drift if it changes.
               - 'firebase.json'
-              - 'scripts/render-firebase-config.mjs'
+              - 'scripts/**'
       - name: Set up Node.js
         if: steps.changes.outputs.client == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "22.23.1"
+
+      - name: Run Script Tests
+        if: steps.changes.outputs.client == 'true'
+        working-directory: ${{ github.workspace }}
+        run: npm run test:scripts
 
       - name: Set Up Flutter
         if: steps.changes.outputs.client == 'true'
@@ -58,6 +65,12 @@ jobs:
         id: test
         run: flutter test --platform chrome
 
+      # VM-only invariant tests (read files from disk / @TestOn('vm')) that the
+      # chrome run above skips.
+      - name: Run VM Invariant Tests
+        if: steps.changes.outputs.client == 'true'
+        run: flutter test test/lib/core/data/services/same_origin_callables_test.dart test/lib/core/data/services/same_origin_callables_usage_test.dart test/tool/check_hardcoded_strings_test.dart
+
       - name: Test Dembrane opt-in
         if: steps.changes.outputs.client == 'true'
         run: >-
@@ -66,15 +79,9 @@ jobs:
           test/lib/features/events/features/edit_event/presentation/edit_event_presenter_test.dart
           test/lib/features/events/features/event_page/presentation/event_settings_presenter_test.dart
 
-      - name: Update Product Version
-        if: steps.changes.outputs.client == 'true'  && steps.test.outcome == 'success'
-        run: |
-          sed -i 's/__VERSION__/${{ github.sha }}/g' ${{ github.workspace }}/client/web/index.html
-
-      - name: Update Google Auth Client ID
-        if: steps.changes.outputs.client == 'true'  && steps.test.outcome == 'success'
-        run: |
-          sed -i 's/__GOOGLE_ID__/${{ secrets.GOOGLE_SIGN_IN_ID }}/g' ${{ github.workspace }}/client/web/index.html
+      # __VERSION__ and __GOOGLE_ID__ in index.html are filled in by the
+      # functions deploy (ServeIndex serves every HTML page; Hosting ignores the
+      # built index.html), so there is nothing to substitute here.
 
       - name: Create .env file
         if: steps.changes.outputs.client == 'true' && steps.test.outcome == 'success'
@@ -96,6 +103,8 @@ jobs:
           envkey_ENABLE_DEV_ADMIN_SETTINGS: true
           envkey_ENABLE_TRACE_LOG: true
           envkey_AGORA_APP_ID: ${{ secrets.AGORA_APP_ID }}
+          envkey_AGORA_AREA: ${{ secrets.AGORA_AREA || 'GLOBAL' }}
+          envkey_MEDIA_UPLOAD_PROVIDER: ${{ secrets.MEDIA_UPLOAD_PROVIDER || 'cloudinary' }}
           envkey_APP_NAME: Frankly
           envkey_APP_URL: https://app.frankly.org
           envkey_TERMS_URL: https://frankly.org/terms
@@ -116,6 +125,13 @@ jobs:
           envkey_CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
           envkey_LINK_PREVIEW_API_KEY: ${{ secrets.LINK_PREVIEW_API_KEY }}
           envkey_SUPPORT_EMAIL: ${{ secrets.SUPPORT_EMAIL }}
+
+      - name: Validate client configuration
+        # Fork PRs build without secrets and are never deployed, so only the
+        # build that goes to a preview channel is validated.
+        if: steps.changes.outputs.client == 'true' && steps.test.outcome == 'success' && github.event.pull_request.head.repo.full_name == github.repository
+        working-directory: ${{ github.workspace }}
+        run: node scripts/validate-client-config.mjs .env
 
       - name: Build App
         if: steps.changes.outputs.client == 'true' && steps.test.outcome == 'success'

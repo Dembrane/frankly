@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:client/core/widgets/custom_loading_indicator.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
@@ -56,6 +58,13 @@ class _AdminPanelState extends State<AdminPanel> {
 
   EventProvider get _eventProvider => EventProvider.watch(context);
 
+  @override
+  void initState() {
+    super.initState();
+    // Force a presence heartbeat write whenever this panel is opened.
+    unawaited(_providerRead.forcePresenceHeartbeat());
+  }
+
   Widget _buildParticipantEntry(Participant participant) {
     return Container(
       key: Key('participant-entry-${participant.id}'),
@@ -75,28 +84,27 @@ class _AdminPanelState extends State<AdminPanel> {
     );
   }
 
-  Widget _buildMeetingProviderParticipantEntry(
-    MeetingProviderParticipant participant,
-  ) {
-    final id = participant.userId;
-    final local = participant.local;
+  Widget _buildPresenceParticipantEntry(Participant participant) {
+    final currentUserId = Provider.of<UserService>(context).currentUserId;
+    final providerParticipant = _provider.meetingProviderParticipants
+        ?.firstWhereOrNull((p) => p.userId == participant.id);
 
     return Padding(
-      key: Key('participant-entry-${participant.userId}'),
+      key: Key('participant-entry-${participant.id}'),
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
       child: Row(
         children: [
           Expanded(
             child: UserProfileChip(
-              userId: id,
+              userId: participant.id,
               imageHeight: 32,
             ),
           ),
           Spacer(),
-          if (!local)
+          if (participant.id != currentUserId)
             _ParticipantMenu(
-              kickedUserId: participant.userId,
-              providerParticipant: participant,
+              kickedUserId: participant.id,
+              providerParticipant: providerParticipant,
             ),
         ],
       ),
@@ -111,7 +119,7 @@ class _AdminPanelState extends State<AdminPanel> {
           children: [
             Expanded(
               child: HeightConstrainedText(
-                'Breakouts',
+                context.l10n.breakouts,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontWeight: FontWeight.w700,
@@ -150,19 +158,22 @@ class _AdminPanelState extends State<AdminPanel> {
       pageSize: 40,
       emptyBuilder: (_) => HeightConstrainedText(context.l10n.noOneIsHereYet),
       errorBuilder: (_, __, ___) => HeightConstrainedText(
-        'Something went wrong loading participants. Please refreh.',
+        context.l10n.errorLoadingParticipants,
       ),
     );
   }
 
   List<Widget> _buildDefaultParticipantList() {
     var participantSuffix = '';
-    final useMeetingProviderParticipants = _eventProvider.event.isHosted;
-    final participantCount = (useMeetingProviderParticipants
-            ? _provider.meetingProviderParticipants?.length
-            : _eventProvider.participantCount) ??
-        0;
-    if (participantCount > 0 && useMeetingProviderParticipants) {
+    final isHostedEvent = _eventProvider.event.isHosted;
+    // Presence (Participant.isPresent) is only def of presence for hosted events.
+    // It live-updates via Firestore listener for both leave/join, plus RTDB offline
+    // detection and periodic heartbeat check.
+    final presentParticipants = _eventProvider.presentParticipants;
+    final participantCount = isHostedEvent
+        ? presentParticipants.length
+        : _eventProvider.participantCount;
+    if (participantCount > 0 && isHostedEvent) {
       participantSuffix = ' ($participantCount)';
     }
     return [
@@ -170,7 +181,7 @@ class _AdminPanelState extends State<AdminPanel> {
         children: [
           Expanded(
             child: HeightConstrainedText(
-              'Participants$participantSuffix',
+              '${context.l10n.participants}$participantSuffix',
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.bold,
@@ -194,7 +205,7 @@ class _AdminPanelState extends State<AdminPanel> {
         ],
       ),
       SizedBox(height: 12),
-      if (!useMeetingProviderParticipants)
+      if (!isHostedEvent)
         Expanded(child: _buildPaginatedParticipants())
       else if (participantCount == 0)
         Text(context.l10n.noOneIsHereYet)
@@ -202,14 +213,15 @@ class _AdminPanelState extends State<AdminPanel> {
         ActionButton(
           expand: true,
           text: context.l10n.muteAll,
-          onPressed: () => _providerRead.muteAllParticipants(),
+          onPressed: _provider.meetingProviderParticipants == null
+              ? null
+              : () => _providerRead.muteAllParticipants(),
         ),
         Expanded(
           child: ListView(
-            children: _provider.meetingProviderParticipants
-                    ?.map(_buildMeetingProviderParticipantEntry)
-                    .toList() ??
-                [],
+            children: presentParticipants
+                .map(_buildPresenceParticipantEntry)
+                .toList(),
           ),
         ),
       ],
@@ -282,7 +294,7 @@ class _BreakoutRoomGridState extends State<BreakoutRoomGrid> {
               ),
               alignment: Alignment.center,
               child: HeightConstrainedText(
-                'All rooms',
+                context.l10n.allRooms,
                 style: TextStyle(
                   color: _showOnlyAlertedRooms
                       ? context.theme.colorScheme.onPrimary
@@ -304,7 +316,7 @@ class _BreakoutRoomGridState extends State<BreakoutRoomGrid> {
               ),
               alignment: Alignment.center,
               child: HeightConstrainedText(
-                'Alerts only',
+                context.l10n.alertsOnly,
                 style: TextStyle(
                   color: !_showOnlyAlertedRooms
                       ? context.theme.colorScheme.onPrimary
@@ -339,7 +351,7 @@ class _BreakoutRoomGridState extends State<BreakoutRoomGrid> {
           itemBuilder: (_, index) {
             if (snapshot.hasError) {
               return HeightConstrainedText(
-                'Something went wrong loading breakout rooms. Please refresh',
+                context.l10n.errorLoadingBreakoutRooms,
               );
             } else if (snapshot.docs.isEmpty) {
               return HeightConstrainedText(context.l10n.noRoomsFound);
@@ -436,23 +448,19 @@ class _BreakoutRoomGridState extends State<BreakoutRoomGrid> {
             filterNeedsHelp: true,
           ),
           builder: (context, needHelpRooms) {
-            // If the waiting room has participants who are present there, that are also assigned
-            // there we want to show the waiting room in this list of rooms that need help so that
-            // an admin can reassign them.
+            // If the waiting room has participants present there we want to show the waiting
+            // room in this list of rooms that need help so that an admin can reassign them.
             //
             // If someone in the waiting room flagged the room as needing help it will already
             // be in the list of rooms that need help so we don't want to add it twice.
-            final usersAssignedToWaitingRoom =
-                waitingRoom?.participantIds.toSet() ?? {};
-            final waitingRoomIsActive = waitingRoomParticipants
-                    ?.any((p) => usersAssignedToWaitingRoom.contains(p.id)) ??
-                false;
+            final waitingRoomIsActive =
+                waitingRoom != null && (waitingRoomParticipants?.isNotEmpty ?? false);
             final waitingRoomAlreadyFlaggedAsNeedHelp =
                 needHelpRooms?.any((r) => r.roomId == breakoutsWaitingRoomId) ??
                     false;
             final List<BreakoutRoom> allNeedHelpRooms = [
               if (waitingRoomIsActive && !waitingRoomAlreadyFlaggedAsNeedHelp)
-                waitingRoom!,
+                waitingRoom,
               ...needHelpRooms!,
             ];
             return Column(
@@ -553,7 +561,7 @@ class _MeetingControlsMenuState extends State<_MeetingControlsMenu> {
             );
           },
           child: HeightConstrainedText(
-            isLocked ? 'Unlock Meeting' : 'Lock Meeting',
+            isLocked ? context.l10n.unlockMeeting : context.l10n.lockMeeting,
             style: TextStyle(
               fontSize: 12,
               color: Theme.of(context).primaryColor,
@@ -566,17 +574,40 @@ class _MeetingControlsMenuState extends State<_MeetingControlsMenu> {
           value: () => alertOnError(context, () async {
             final confirmed = await ConfirmDialog(
               mainText:
-                  'This will delete all existing meeting data. Are you sure you want to reset?',
+                  context.l10n.resetMeetingConfirm,
               cancelText: context.l10n.cancel,
             ).show(context: context);
             if (!confirmed) return;
             await agendaProvider.resetMeeting();
           }),
           child: HeightConstrainedText(
-            'Reset Guide',
+            context.l10n.resetGuide,
             style: TextStyle(
               fontSize: 12,
               color: Theme.of(context).primaryColor,
+            ),
+          ),
+        ),
+      if (liveMeetingProvider.isHost == true || canModerateContent)
+        PopupMenuItem<Function()>(
+          value: () => alertOnError(context, () async {
+            final confirmed = await ConfirmDialog(
+              mainText: context.l10n.endMeetingConfirmation,
+              confirmText: context.l10n.endMeeting,
+              cancelText: context.l10n.cancel,
+            ).show(context: context);
+            if (!confirmed) return;
+            await cloudFunctionsEventService.endMeetingForAll(
+              EndMeetingForAllRequest(
+                eventPath: provider.event.fullPath,
+              ),
+            );
+          }),
+          child: HeightConstrainedText(
+            context.l10n.endMeeting,
+            style: TextStyle(
+              fontSize: 12,
+              color: Theme.of(context).colorScheme.error,
             ),
           ),
         ),
@@ -598,6 +629,7 @@ class _MeetingControlsMenuState extends State<_MeetingControlsMenu> {
                 ?.numFakeParticipants = countValue;
           }),
           child: HeightConstrainedText(
+            // ignore: hardcoded_string -- dev-only, gated by Environment.enableFakeParticipants / ENABLE_FAKE_PARTICIPANTS.
             'Add Fake Participants',
             style: TextStyle(
               fontSize: 12,
@@ -674,7 +706,7 @@ class __ParticipantMenuState extends State<_ParticipantMenu> {
         PopupMenuItem<Function()>(
           value: () => widget.providerParticipant?.mute(),
           child: HeightConstrainedText(
-            'Mute',
+            context.l10n.mute,
             style: TextStyle(
               fontSize: 12,
               color: Theme.of(context).primaryColor,
@@ -711,7 +743,7 @@ class __ParticipantMenuState extends State<_ParticipantMenu> {
           );
         }),
         child: HeightConstrainedText(
-          'Kick',
+          context.l10n.kick,
           style: TextStyle(
             fontSize: 12,
             color: Theme.of(context).primaryColor,
@@ -751,7 +783,7 @@ class __ParticipantMenuState extends State<_ParticipantMenu> {
     final menuItems = _getMenuItems();
     return Semantics(
       label: context.l10n.participantActionsForUserWithId(
-        widget.providerParticipant?.userId ?? '',
+        widget.kickedUserId,
       ),
       child: CustomInkWell(
         hoverColor: context.theme.colorScheme.scrim.withScrimOpacity,
@@ -783,8 +815,6 @@ class BreakoutRoomButton extends StatefulWidget {
 class _BreakoutRoomButtonState extends State<BreakoutRoomButton> {
   late BehaviorSubjectWrapper<List<Participant>> _breakoutParticipantsStream;
 
-  bool get isWaitingRoom => widget.room.roomId == breakoutsWaitingRoomId;
-
   @override
   void initState() {
     super.initState();
@@ -810,13 +840,8 @@ class _BreakoutRoomButtonState extends State<BreakoutRoomButton> {
     return StreamBuilder<List<Participant>>(
       stream: _breakoutParticipantsStream,
       builder: (context, participantsSnapshot) {
-        var participants =
+        final participants =
             participantsSnapshot.data?.map((p) => p.id).toList() ?? [];
-        if (isWaitingRoom) {
-          final assignedHere = widget.room.participantIds.toSet();
-          participants =
-              participants.where((id) => assignedHere.contains(id)).toList();
-        }
         final participantCount = participants.length;
 
         final room = widget.room;
@@ -994,11 +1019,10 @@ class _BreakoutRoomDetailsState extends State<BreakoutRoomDetails> {
             color: context.theme.colorScheme.surfaceContainer,
             textColor: context.theme.colorScheme.onSurface,
             onPressed: () => alertOnError(context, () async {
-                  final liveMeetingProvider =
-                      LiveMeetingProvider.read(context);
-                  final localContext = context;
-                  final ReassignResult? newRoomAssignment =
-                    await ReassignBreakoutRoomDialog(
+              final liveMeetingProvider = LiveMeetingProvider.read(context);
+              final localContext = context;
+              final ReassignResult? newRoomAssignment =
+                  await ReassignBreakoutRoomDialog(
                 outerContext: context,
                 userId: id,
                 currentRoomNumber: [
@@ -1026,12 +1050,12 @@ class _BreakoutRoomDetailsState extends State<BreakoutRoomDetails> {
                 if (!localContext.mounted) return;
                 await ConfirmDialog(
                   title: localContext.l10n.participantReassigned,
-                  mainText: 'Reassigned to Room ${newBreakoutRoom.roomName}',
-                  confirmText: 'Continue',
+                  mainText: localContext.l10n.reassignedToRoom(newBreakoutRoom.roomName),
+                  confirmText: localContext.l10n.continueButton,
                 ).show(context: localContext);
               }
-              }),
-            text: 'Reassign',
+            }),
+            text: context.l10n.reassign,
           ),
           if (!local)
             _ParticipantMenu(
@@ -1055,15 +1079,8 @@ class _BreakoutRoomDetailsState extends State<BreakoutRoomDetails> {
         builder: (context, liveBreakoutParticipants) {
           final localRoom = room!;
           final localLiveBreakoutParticipants = liveBreakoutParticipants!;
-          final isWaitingRoom = localRoom.roomId == breakoutsWaitingRoomId;
-          var participantIds =
+          final participantIds =
               localLiveBreakoutParticipants.map((p) => p.id).toList();
-          if (isWaitingRoom) {
-            final assignedHere = room.participantIds.toSet();
-            participantIds = participantIds
-                .where((id) => assignedHere.contains(id))
-                .toList();
-          }
           final participantCount = participantIds.length;
 
           final roomDisplayName = localRoom.roomId == breakoutsWaitingRoomId

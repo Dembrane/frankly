@@ -22,6 +22,7 @@ import 'package:client/core/widgets/buttons/thick_outline_button.dart';
 import 'package:client/config/environment.dart';
 import 'package:client/services.dart';
 import 'package:client/styles/styles.dart';
+import 'package:client/core/utils/error_utils.dart';
 import 'package:client/core/utils/extensions.dart';
 import 'package:client/core/widgets/height_constained_text.dart';
 import 'package:client/core/widgets/stream_utils.dart';
@@ -117,8 +118,10 @@ class _CommunityHomeState extends State<CommunityHome> {
               SizedBox(height: 30),
               _buildEvents(),
               SizedBox(height: 30),
-              CommunityHomeAboutSection(community: community),
-              SizedBox(height: 30),
+              if (!isNullOrEmpty(community.description)) ...[
+                CommunityHomeAboutSection(community: community),
+                SizedBox(height: 30),
+              ],
               _buildContactUsSection(showDonations),
               SizedBox(height: 30),
             ],
@@ -160,8 +163,10 @@ class _CommunityHomeState extends State<CommunityHome> {
           child: _CommunityDetailWidget(community: community),
         ),
         SizedBox(height: 30),
-        CommunityHomeAboutSection(community: community),
-        SizedBox(height: 20),
+        if (!isNullOrEmpty(community.description)) ...[
+          CommunityHomeAboutSection(community: community),
+          SizedBox(height: 20),
+        ],
         _buildContactUsSection(showDonations),
         SizedBox(height: 30),
       ],
@@ -235,7 +240,7 @@ class _CommunityHomeState extends State<CommunityHome> {
     return CustomStreamBuilder<List<Event>>(
       entryFrom: '_CommunityHomeState._buildEvents',
       stream: Provider.of<CommunityHomeProvider>(context).eventsStream,
-      errorMessage: 'Error loading events. Please refresh!',
+      errorMessage: context.l10n.errorLoadingEventsRefresh,
       builder: (_, events) {
         if (events == null || events.isEmpty) {
           if (Provider.of<CommunityPermissionsProvider>(context)
@@ -256,7 +261,7 @@ class _CommunityHomeState extends State<CommunityHome> {
               Align(
                 alignment: Alignment.centerLeft,
                 child: HeightConstrainedText(
-                  'Upcoming Events',
+                  context.l10n.upcomingEvents,
                   style: AppTextStyle.headline4.copyWith(
                     color: context.theme.colorScheme.secondary,
                   ),
@@ -286,7 +291,7 @@ class _CommunityHomeState extends State<CommunityHome> {
                         ),
                         alignment: Alignment.center,
                         child: HeightConstrainedText(
-                          'See More Events',
+                          context.l10n.seeMoreEvents,
                           style: AppTextStyle.eyebrowSmall,
                         ),
                       ),
@@ -310,7 +315,7 @@ class _CommunityHomeState extends State<CommunityHome> {
             type: EmptyPageType.events,
             subtitleText: (communityHasEvents ?? true)
                 ? context.l10n.noEventsFound
-                : 'Create your first event!',
+                : context.l10n.createYourFirstEvent,
             onButtonPress: () => CreateEventDialog.show(context),
           );
         },
@@ -324,7 +329,7 @@ class _CommunityHomeState extends State<CommunityHome> {
       children: [
         if (email != null && email.isNotEmpty) ...[
           Text(
-            'Contact',
+            context.l10n.contact,
             style: AppTextStyle.headline4
                 .copyWith(color: context.theme.colorScheme.secondary),
           ),

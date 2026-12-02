@@ -1,14 +1,15 @@
+import 'package:client/core/widgets/delete_dialog.dart';
 import 'package:client/config/environment.dart';
 import 'dart:async';
 
 import 'package:client/core/utils/toast_utils.dart';
-import 'package:client/core/widgets/confirm_dialog.dart';
 import 'package:client/core/widgets/constrained_body.dart';
 import 'package:data_models/analytics/analytics_entities.dart';
 import 'package:client/styles/styles.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:client/features/community/data/providers/community_permissions_provider.dart';
+import 'package:client/features/external_integrations/presentation/widgets/recording_destination_notice.dart';
 import 'package:client/features/events/features/event_page/presentation/views/event_page_contract.dart';
 import 'package:client/features/events/features/event_page/presentation/widgets/event_page_meeting_agenda.dart';
 import 'package:client/features/events/features/event_page/data/providers/event_page_provider.dart';
@@ -153,10 +154,14 @@ class EventPageState extends State<EventPage> implements EventPageView {
           final eventPageProvider = context.read<EventPageProvider>();
           final event = eventPageProvider.eventProvider.event;
 
+          // Don't confirm joining an event that's already in progress.
+          final showConfirmDialog =
+              showConfirm && !event.isActive(clockService.now());
+
           JoinEventResults joinResults = await alertOnError<JoinEventResults>(
                 context,
                 () => eventPageProvider.joinEvent(
-                  showConfirm: showConfirm,
+                  showConfirm: showConfirmDialog,
                   joinCommunity: joinCommunity,
                 ),
               ) ??
@@ -171,22 +176,54 @@ class EventPageState extends State<EventPage> implements EventPageView {
             return false;
           }
 
-          // If the event is recorded, show a consent dialog before joining.
+          // If the event is always recorded or transcribed, or linked to a
+          // Dembrane project, show a consent dialog before joining.
           if (!mounted) return false;
+          final eventSettings =
+              context.read<EventProvider>().event.eventSettings;
           final isDembraneLinked =
               (Environment.dembraneEnabled && event.hasDembraneProjectLink);
-          final requiresRecordingConsent = isDembraneLinked ||
-              context.read<EventProvider>().event.eventSettings?.alwaysRecord ==
-                  true;
-          if (requiresRecordingConsent) {
+          final isRecording =
+              isDembraneLinked || eventSettings?.alwaysRecord == true;
+          final isTranscribing = eventSettings?.alwaysTranscribe == true;
+          var showConsent = isRecording;
+          if (!isRecording && isTranscribing) {
+            // A transcript alone only needs a notice when it is sent to an
+            // external service.
+            try {
+              final destinations = await externalIntegrationsService
+                  .enabledIntegrationsForEvent(event)
+                  .first;
+              showConsent = destinations.isNotEmpty;
+            } catch (_) {
+              // Can't tell. Show the dialog, which retries the lookup.
+              showConsent = true;
+            }
+            if (!mounted) return false;
+          }
+          if (showConsent) {
+            // Continue stays off until the participant can see where the
+            // recordings are sent.
+            final destinationsLoaded = ValueNotifier(false);
             final proceed = await showDialog<bool>(
               context: context,
               builder: (context) => AlertDialog(
                 title: Text(context.l10n.thisEventIsBeingRecorded),
-                content: Text(
-                  isDembraneLinked
-                      ? context.l10n.dembraneJoinConsentMessage
-                      : context.l10n.hostWillReceiveDownloadableCopy,
+                content: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (isRecording)
+                      Text(
+                        isDembraneLinked
+                            ? context.l10n.dembraneJoinConsentMessage
+                            : context.l10n.hostWillReceiveDownloadableCopy,
+                      ),
+                    RecordingDestinationNotice(
+                      event: event,
+                      onLoaded: () => destinationsLoaded.value = true,
+                    ),
+                  ],
                 ),
                 actions: [
                   TextButton(
@@ -196,9 +233,13 @@ class EventPageState extends State<EventPage> implements EventPageView {
                     ),
                     child: Text(context.l10n.leave),
                   ),
-                  TextButton(
-                    onPressed: () => Navigator.pop(context, true),
-                    child: Text(context.l10n.continueButton),
+                  ValueListenableBuilder<bool>(
+                    valueListenable: destinationsLoaded,
+                    builder: (context, loaded, _) => TextButton(
+                      onPressed:
+                          loaded ? () => Navigator.pop(context, true) : null,
+                      child: Text(context.l10n.continueButton),
+                    ),
                   ),
                 ],
               ),
@@ -244,10 +285,11 @@ class EventPageState extends State<EventPage> implements EventPageView {
       context,
       title: context.l10n.messageParticipants,
       isMobile: isMobile,
-      labelText: 'Message',
-      validator: (message) =>
-          message == null || message.isEmpty ? 'Message cannot be empty' : null,
-      positiveButtonText: 'Send',
+      labelText: context.l10n.message,
+      validator: (message) => message == null || message.isEmpty
+          ? context.l10n.messageCannotBeEmpty
+          : null,
+      positiveButtonText: context.l10n.send,
     );
 
     if (!mounted) return;
@@ -261,12 +303,9 @@ class EventPageState extends State<EventPage> implements EventPageView {
   ) async {
     await showCustomDialog(
       builder: (context) {
-        return ConfirmDialog(
-          title: 'Are you sure you want to remove this message?',
-          cancelText: context.l10n.cancel,
-          onCancel: (context) {
-            Navigator.pop(context);
-          },
+        return DeleteDialog(
+          title: context.l10n.deleteEventAnnouncement,
+          content: context.l10n.confirmDeleteEventAnnouncement,
           onConfirm: (context) => alertOnError(context, () async {
             await _presenter.removeMessage(eventMessage);
             if (!context.mounted) return;
@@ -392,20 +431,20 @@ class EventPageState extends State<EventPage> implements EventPageView {
             Expanded(
               child: RichText(
                 text: TextSpan(
-                  text: 'You are editing an event. \n',
+                  text: context.l10n.editingEventNotice,
                   style: context.theme.textTheme.titleMedium!.copyWith(
                     color: context.theme.colorScheme.onSurfaceVariant,
                     fontSize: 16,
                   ),
                   children: [
                     TextSpan(
-                      text: 'If you want to edit future instances, ',
+                      text: context.l10n.editingFutureInstancesNotice,
                       style: context.theme.textTheme.bodyMedium!.copyWith(
                         color: context.theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
                     TextSpan(
-                      text: 'edit the template.',
+                      text: context.l10n.editTheTemplate,
                       recognizer: TapGestureRecognizer()
                         ..onTap = () => routerDelegate.beamTo(
                               CommunityPageRoutes(
