@@ -133,6 +133,7 @@ class _AppState extends State<App> {
               supportedLocales: const [
                 Locale('en'),
                 Locale('es'),
+                Locale('it'),
                 Locale.fromSubtags(
                   languageCode: 'zh',
                   scriptCode: 'Hant',

@@ -1,0 +1,1545 @@
+{
+  "@@locale": "it",
+  "@addRoomNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@adminEventPagination": {
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@appNameHome": {
+    "placeholders": {
+      "appName": {}
+    }
+  },
+  "@appNameTermsOfService": {
+    "placeholders": {
+      "appName": {}
+    }
+  },
+  "@appNameTitle": {
+    "placeholders": {
+      "appName": {}
+    }
+  },
+  "@appNameUnsubscribe": {
+    "placeholders": {
+      "appName": {}
+    }
+  },
+  "@appNameUserSettings": {
+    "placeholders": {
+      "appName": {}
+    }
+  },
+  "@appNameWelcome": {
+    "placeholders": {
+      "appName": {}
+    }
+  },
+  "@appTitleHome": {
+    "placeholders": {
+      "appName": {}
+    }
+  },
+  "@appTitleUnsubscribe": {
+    "placeholders": {
+      "appName": {}
+    }
+  },
+  "@appTitleUserSettings": {
+    "placeholders": {
+      "appName": {}
+    }
+  },
+  "@appTitleWelcome": {
+    "placeholders": {
+      "appName": {}
+    }
+  },
+  "@bufferAndIntroTime": {
+    "placeholders": {
+      "buffer": {},
+      "intro": {}
+    }
+  },
+  "@bufferTimeDescription": {
+    "placeholders": {
+      "duration": {}
+    }
+  },
+  "@bySigningInRegisteringOrUsing": {
+    "placeholders": {
+      "appName": {}
+    }
+  },
+  "@commentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@confirmMakeOwner": {
+    "placeholders": {
+      "communityName": {
+        "type": "String"
+      },
+      "userName": {
+        "type": "String"
+      }
+    }
+  },
+  "@confirmRemoveParticipant": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@confirmUnsubscribeFrom": {
+    "placeholders": {
+      "communityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@deleteAgendaItem": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "@donateAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@donationSupportPrompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@emailAndPasswordMismatch": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "@emailUpdatedResent": {
+    "placeholders": {
+      "email": {}
+    }
+  },
+  "@enterCategoryNum": {
+    "placeholders": {
+      "number": {
+        "example": "1",
+        "type": "int"
+      }
+    }
+  },
+  "@enterQuestionWithNumber": {
+    "placeholders": {
+      "number": {}
+    }
+  },
+  "@enterValidSocialUrl": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "@featureOnCommunityHomepage": {
+    "placeholders": {
+      "communityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@followCommunityAccess": {
+    "placeholders": {
+      "communityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@followCommunityNamed": {
+    "placeholders": {
+      "communityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeWithAppName": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "@introBeforeBreakouts": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "@joinCommunity": {
+    "placeholders": {
+      "communityName": {}
+    }
+  },
+  "@kickOutUser": {
+    "placeholders": {
+      "displayName": {}
+    }
+  },
+  "@kickVoteConfirmation": {
+    "placeholders": {
+      "displayName": {
+        "type": "String"
+      }
+    }
+  },
+  "@kickVoteStarted": {
+    "placeholders": {
+      "initiatorName": {
+        "type": "String"
+      },
+      "targetName": {
+        "type": "String"
+      }
+    }
+  },
+  "@logIntoApp": {
+    "placeholders": {
+      "appName": {}
+    }
+  },
+  "@majorityOfParticipantsExample": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@manageJoinRequests": {
+    "placeholders": {
+      "count": {
+        "example": "5",
+        "type": "int"
+      }
+    }
+  },
+  "@meetingEndWithFollowMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@moreFromName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@newToApp": {
+    "placeholders": {
+      "appName": {}
+    }
+  },
+  "@noItems": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "@ofTotal": {
+    "placeholders": {
+      "count": {
+        "example": "3",
+        "type": "int"
+      }
+    }
+  },
+  "@participantActionsForUserWithId": {
+    "placeholders": {
+      "userId": {}
+    }
+  },
+  "@participantCount": {
+    "placeholders": {
+      "count": {
+        "example": "5",
+        "type": "int"
+      }
+    }
+  },
+  "@participantsReadyToMoveOn": {
+    "placeholders": {
+      "readyCount": {
+        "type": "int"
+      },
+      "participantCount": {
+        "type": "int"
+      }
+    }
+  },
+  "@participantsSentToRoomsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@passwordResetLinkSent": {
+    "placeholders": {
+      "email": {}
+    }
+  },
+  "@peopleRequiredToMoveOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@playsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@pleaseConfirmAvailability": {
+    "placeholders": {
+      "eventTime": {
+        "type": "String"
+      },
+      "eventDate": {
+        "type": "String"
+      }
+    }
+  },
+  "@pleaseProvideAdditionalFeedbackFor": {
+    "placeholders": {
+      "communityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@pleaseProvideFeedbackFor": {
+    "placeholders": {
+      "communityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@questionWithNumber": {
+    "placeholders": {
+      "number": {}
+    }
+  },
+  "@reassignUser": {
+    "placeholders": {
+      "displayName": {
+        "type": "String"
+      }
+    }
+  },
+  "@reassignedToRoom": {
+    "placeholders": {
+      "roomName": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordingStatusParts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@registrationCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@registrationCountWithActive": {
+    "placeholders": {
+      "regCount": {
+        "type": "int"
+      },
+      "activeCount": {
+        "type": "int"
+      }
+    }
+  },
+  "@registrationCountWithAttended": {
+    "placeholders": {
+      "regCount": {
+        "type": "int"
+      },
+      "attendedCount": {
+        "type": "int"
+      }
+    }
+  },
+  "@resendCooldownLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "@settingsFor": {
+    "placeholders": {
+      "communityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@stepXOfY": {
+    "placeholders": {
+      "currentIndex": {
+        "type": "int"
+      },
+      "lastIndex": {
+        "type": "int"
+      }
+    }
+  },
+  "@takeRateDescription": {
+    "placeholders": {
+      "percentage": {
+        "type": "String"
+      }
+    }
+  },
+  "@termsAgreementPrefix": {
+    "placeholders": {
+      "appName": {}
+    }
+  },
+  "@termsOfService": {
+    "placeholders": {
+      "appName": {}
+    }
+  },
+  "@thisWillUnsubscribeFromUpdates": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "@timeShownIn": {
+    "placeholders": {
+      "timezone": {
+        "type": "String"
+      }
+    }
+  },
+  "@updateToPlan": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "@verificationEmailResent": {
+    "placeholders": {
+      "email": {}
+    }
+  },
+  "@verificationEmailSent": {
+    "placeholders": {
+      "email": {}
+    }
+  },
+  "@verificationEmailSentTo": {
+    "placeholders": {
+      "email": {}
+    }
+  },
+  "@videoElement": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "@welcomeName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@welcomeToApp": {
+    "placeholders": {
+      "appName": {}
+    }
+  },
+  "@whenNewItemsAdded": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "@youHaveUnsubscribedFromUpdates": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "aVIssues": "Problemi audio/video?",
+  "about": "Informazioni",
+  "aboutHint": "Aggiungi più dettagli sugli obiettivi di questa comunità",
+  "aboutMe": "Su di me",
+  "aboutUs": "Chi siamo",
+  "accentColor": "Colore di accento",
+  "accentColorMustBeDarker": "Il colore di accento deve essere più scuro",
+  "accountExistsWithSameEmail": "Esiste già un account con lo stesso indirizzo email ma con un metodo di accesso diverso. Usa Accedi con email e fai clic su Password dimenticata se non la ricordi. Oppure registrati di nuovo con un indirizzo email diverso.",
+  "addACategory": "Aggiungi una categoria",
+  "addAComment": "Aggiungi un commento",
+  "addAPrerequisiteTemplate": "Aggiungi un modello propedeutico",
+  "addAQuestion": "Aggiungi una domanda",
+  "addAResource": "Aggiungi una risorsa",
+  "addActionLink": "Aggiungi link di azione",
+  "addActionLinksAfter": "Aggiungi i link di azione che i partecipanti dovrebbero visitare dopo l'evento",
+  "addActionLinksBefore": "Aggiungi i link di azione che i partecipanti dovrebbero visitare prima dell'evento",
+  "addAgendaItem": "Aggiungi punto all'ordine del giorno",
+  "addBreakouts": "Aggiungi sottogruppi",
+  "addCategory": "Aggiungi una categoria",
+  "addComment": "Aggiungi commento",
+  "addCommunityImages": "Aggiungi immagini della comunità",
+  "addNew": "+ Aggiungi nuovo",
+  "addNewLabel": "Aggiungi nuovo",
+  "addNewTag": "Aggiungi un nuovo tag",
+  "addOption": "Aggiungi opzione",
+  "addPrerequisiteTemplate": "Aggiungi un modello propedeutico",
+  "addQuestion": "Aggiungi una domanda",
+  "addRoom": "Aggiungi stanza",
+  "addRoomNumber": "Aggiungi stanza {number}",
+  "addSomethingHere": "Aggiungi qualcosa qui",
+  "addTag": "Aggiungi tag",
+  "addTags": "Aggiungi tag",
+  "addToCalendar": "Aggiungi al calendario",
+  "addUrlParameter": "Aggiungi parametro URL",
+  "addVideoOrImage": "Aggiungi video o immagine",
+  "admin": "Amministratore",
+  "adminBadge": "AMMINISTRATORE",
+  "adminBilling": "Fatturazione amministratore",
+  "adminEventPagination": "{start} - {end} di {total}",
+  "adminLiveStreamSetup": "Configurazione diretta streaming (amministratore)",
+  "agendaItemJustStartedConfirm": "Questo punto dell'ordine del giorno è appena iniziato! Vuoi davvero passare al successivo?",
+  "agendaItemWasDeleted": "Il punto dell'ordine del giorno è stato eliminato",
+  "agendaItemWasDuplicated": "Il punto dell'ordine del giorno è stato duplicato!",
+  "agendaItemWasSaved": "Il punto dell'ordine del giorno è stato salvato",
+  "agendaItemsWereRemoved": "I punti dell'ordine del giorno sono stati rimossi",
+  "agendaPromptReady": "Il tuo evento è pronto per iniziare!",
+  "agendaPromptWaiting": "In attesa che l'organizzatore avvii l'evento...",
+  "agendaSuggestionsDescription": "Consenti ai partecipanti di suggerire punti dell'ordine del giorno e di votarli a favore o contro.",
+  "agendaTitle": "Ordine del giorno",
+  "agreeAndContinue": "Accetta e continua",
+  "alertsOnly": "Solo avvisi",
+  "allParticipantsMutedDuringVideo": "Tutti i partecipanti sono silenziati durante il video!",
+  "allRooms": "Tutte le stanze",
+  "alreadyAtFirstMeetingGuideEntry": "Sei già alla prima voce della guida all'incontro.",
+  "alreadyUserSignIn": "Hai già un account?",
+  "and": "e",
+  "announcement": "Annuncio",
+  "announcements": "Annunci",
+  "anonymous": "Anonimo",
+  "appDescription": "Una piattaforma di deliberazione online",
+  "appNameHome": "{appName} - Home",
+  "appNameTermsOfService": "Termini di servizio di {appName}",
+  "appNameTitle": "{appName}",
+  "appNameUnsubscribe": "{appName} - Annulla iscrizione",
+  "appNameUserSettings": "{appName} - Impostazioni utente",
+  "appNameWelcome": "{appName} - Benvenuto",
+  "appTitle": "Frankly",
+  "appTitleHome": "{appName} - Home",
+  "appTitleUnsubscribe": "{appName} - Annulla iscrizione",
+  "appTitleUserSettings": "{appName} - Impostazioni utente",
+  "appTitleWelcome": "{appName} - Benvenuto",
+  "approveAll": "Approva tutto",
+  "areYouSure": "Sei sicuro?",
+  "areYouSureYouWantToDeleteMedia": "Vuoi davvero eliminare il contenuto multimediale?",
+  "areYouSureYouWantToRefreshTheTemplate": "Vuoi davvero aggiornare il modello?",
+  "aspectRatioClipped": "Proporzioni ritagliate",
+  "attendThisFirst": "Partecipa prima a questo:",
+  "attendee": "Partecipante",
+  "audioDeviceUpdated": "Dispositivo audio aggiornato.",
+  "audioInputDevice": "Dispositivo di ingresso audio:",
+  "audioVideoSettings": "Impostazioni audio/video",
+  "audiovisualSettings": "Impostazioni audiovisive",
+  "autoEndMeeting": "Termina automaticamente l'incontro",
+  "avAudioErrorNotFound": "Frankly non riesce ad accedere al microfono. Modifica le autorizzazioni o le impostazioni del dispositivo e ricarica la pagina per consentire l'uso del microfono.",
+  "avConnecting": "Connessione in corso...",
+  "avErrorConstraints": "Errore nei vincoli multimediali.",
+  "avErrorDisconnected": "Dispositivi audio/video scollegati.",
+  "avErrorDuplicateIdentity": "Sei già connesso da un altro dispositivo o browser.",
+  "avErrorMediaAccess": "Impossibile accedere ai dispositivi multimediali.",
+  "avErrorNetwork": "Errore di rete nella connessione audio/video.",
+  "avErrorNotFound": "Dispositivi audio/video non trovati. Controlla le autorizzazioni.",
+  "avErrorNotReadable": "Il dispositivo audio/video non è leggibile o è occupato.",
+  "avErrorPermissionRequired": "È necessaria l'autorizzazione a usare i dispositivi audio/video.",
+  "avErrorSaveDeviceSettings": "Errore durante il salvataggio delle impostazioni dei dispositivi audio/video. Riprova o contatta l'assistenza.",
+  "avIssues": "Problemi audio/video?",
+  "avVideoErrorNotFound": "Frankly non riesce ad accedere alla videocamera. Modifica le autorizzazioni o le impostazioni del dispositivo e ricarica la pagina per consentire l'uso della videocamera.",
+  "awaitingResponses": "In attesa di risposte…",
+  "back": "Indietro",
+  "background": "Sfondo",
+  "backgroundColor": "Colore di sfondo",
+  "banned": "Bloccato",
+  "basicInformation": "Informazioni di base",
+  "beta": "BETA",
+  "billing": "Fatturazione",
+  "brandYourSpace": "Personalizza il tuo spazio",
+  "brandingAndTheme": "Marchio e tema",
+  "breakoutRoomTransitionTimeout": "Impossibile trovare la stanza del sottogruppo! Di solito significa che c'è un errore di rete o che l'organizzatore ha chiuso la stanza. Ritorno all'incontro principale.",
+  "breakoutRooms": "Stanze dei sottogruppi",
+  "breakoutUpdated": "Sottogruppo aggiornato!",
+  "breakouts": "Sottogruppi",
+  "broadcast": "Trasmissione",
+  "bufferAndIntroTime": "Circa {buffer} di margine e {intro} di introduzione prima delle stanze dei sottogruppi",
+  "bufferTimeDescription": "Circa {duration} di margine prima dell'inizio dell'evento",
+  "buildCommunitySpace": "Crea lo spazio della tua comunità",
+  "buildYourCommunitySpace": "Crea lo spazio della tua comunità",
+  "buttonText": "Testo del pulsante",
+  "buttonTextCannotBeEmpty": "Il testo del pulsante non può essere vuoto",
+  "byCategory": "Per categoria",
+  "bySigningInRegisteringOrUsing": "Accedendo, registrandomi o usando {appName}, accetto di essere vincolato dai ",
+  "bySize": "Per dimensione",
+  "cameraInput": "Ingresso videocamera",
+  "cancel": "Annulla",
+  "cancelCurrentPlan": "Annullare il piano attuale?",
+  "cancelEmailEdit": "Annulla",
+  "cancelEvent": "Annulla evento",
+  "cancelEventConfirmation": "Vuoi davvero annullare questo evento? L'azione non può essere annullata.",
+  "cancelHelpNeeded": "Annulla richiesta di aiuto",
+  "cancelParticipation": "Annulla partecipazione",
+  "cannotPlayVimeoVideo": "Impossibile riprodurre il video Vimeo",
+  "cannotPlayYouTubeVideo": "Impossibile riprodurre il video YouTube",
+  "cannotPlayYoutubeVideo": "Impossibile riprodurre il video YouTube",
+  "category": "Categoria",
+  "changeLanguage": "Cambia lingua",
+  "changedFromDefault": "Modificato rispetto al valore predefinito",
+  "changesSaved": "Modifiche salvate",
+  "chat": "Chat",
+  "chatData": "Dati della chat",
+  "chatIntroduceYourself": "Presentati per rompere il ghiaccio.",
+  "chatMessage": "Messaggio in chat",
+  "chatWelcome": "Benvenuto!",
+  "chatWithParticipants": "Chatta con i partecipanti",
+  "chooseABackgroundAndAccentColor": "Scegli uno sfondo chiaro e un colore di accento scuro con un contrasto sufficiente perché il testo sia leggibile da un'ampia gamma di utenti, comprese le persone con ipovisione moderata. Ne verificheremo la leggibilità.",
+  "chooseDuration": "Scegli la durata",
+  "chooseTemplate": "Scegli modello",
+  "clearAll": "Cancella tutto",
+  "clickNextWhenReady": "Fai clic su Avanti quando sei pronto a proseguire.",
+  "close": "Chiudi",
+  "closeEdit": "Chiudi modifica",
+  "comment": "Commento",
+  "commentCannotBeEmpty": "Il commento non può essere vuoto",
+  "commentCount": "{count, plural, =1{{count} commento} other{{count} commenti}}",
+  "commentDeleted": "Commento eliminato",
+  "commentWasDeleted": "Il commento è stato eliminato",
+  "communities": "Comunità",
+  "communityDescription": "Descrizione della comunità",
+  "communityDescriptionHint": "Aggiungi più dettagli sugli obiettivi di questa comunità",
+  "communityName": "Nome della comunità",
+  "communitySettings": "Impostazioni della comunità",
+  "communitySuccessPrefix": "Hai creato con successo la tua comunità",
+  "communitySuccessSuffix": "Fai clic sull'icona dell'ingranaggio in alto a destra per modificare le impostazioni della comunità.",
+  "communityTagline": "Slogan della comunità",
+  "communityUrl": "URL della comunità",
+  "confirm": "Conferma",
+  "confirmCancelQuestion": "Vuoi davvero annullare?",
+  "confirmCancelUserParticipation": "Vuoi davvero annullare la partecipazione di questo utente all'evento?",
+  "confirmCancelYourParticipation": "Vuoi davvero annullare la tua partecipazione a questo evento?",
+  "confirmDelete": "Vuoi davvero eliminare?",
+  "confirmDeleteComment": "Vuoi davvero eliminare questo commento? L'azione non può essere annullata.",
+  "confirmDeleteMedia": "Vuoi davvero eliminare il contenuto multimediale?",
+  "confirmDeletePost": "Vuoi davvero eliminare questo post? L'azione non può essere annullata.",
+  "confirmDiscardChanges": "Vuoi davvero scartare le modifiche?",
+  "confirmMakeOwner": "Vuoi davvero rendere {userName} proprietario di {communityName}? Riceverà tutte le autorizzazioni possibili in questa comunità, compresa la possibilità di eliminarla.",
+  "confirmRefreshTemplate": "Vuoi davvero aggiornare il modello?",
+  "confirmRemoveParticipant": "Vuoi davvero rimuovere {name} da questo evento?",
+  "confirmUnsubscribeFrom": "Vuoi davvero annullare l'iscrizione a {communityName}?",
+  "congratulations": "Congratulazioni!",
+  "connectingToRoom": "Connessione alla stanza...",
+  "contact": "Contatto",
+  "contactEmail": "Email di contatto",
+  "contactUs": "Contattaci",
+  "contactUsDot": "Contattaci.",
+  "content": "Contenuto",
+  "continueAfterVerification": "Ho verificato la mia email",
+  "continueButton": "Continua",
+  "copiedToClipboard": "Copiato negli appunti",
+  "couldntFindAccount": "Non abbiamo trovato un account con questa email. Prova a ",
+  "create": "Crea",
+  "createACommunity": "Crea una comunità",
+  "createANewTemplate": "Crea un nuovo modello",
+  "createAPost": "Crea un post",
+  "createAResource": "Crea una risorsa",
+  "createATemplate": "Crea un modello",
+  "createAccount": "Crea un account",
+  "createAction": "Crea",
+  "createAnAnnouncement": "Crea un annuncio",
+  "createAnEvent": "Crea un evento",
+  "createEvent": "Crea evento",
+  "createEventButton": "Crea evento",
+  "createEventFromThisTemplate": "Crea un evento da questo modello",
+  "createNewAnnouncement": "Crea nuovo annuncio",
+  "createPost": "Crea post",
+  "createTemplateFromEvent": "Crea modello dall'evento",
+  "createYourFirstEvent": "Crea il tuo primo evento!",
+  "currentParticipants": "Partecipanti\nattuali",
+  "custom": "Personalizzato",
+  "darkColorHex": "Colore scuro HEX#",
+  "data": "Dati",
+  "dataDownload": "Download dei dati",
+  "date": "Data",
+  "defineBreakoutsOptional": "Definisci i sottogruppi (facoltativo)",
+  "confirmDeleteAgendaItem": "Vuoi davvero eliminare questo punto dell'ordine del giorno? L'azione non può essere annullata.",
+  "confirmDeleteAllAgendaItems": "Vuoi davvero eliminare tutti i punti dell'ordine del giorno da questo evento? L'azione non può essere annullata.",
+  "confirmDeleteAnnouncement": "Vuoi davvero eliminare questo annuncio? L'azione non può essere annullata.",
+  "confirmDeleteEventAnnouncement": "Vuoi davvero eliminare questo annuncio dell'evento? L'azione non può essere annullata.",
+  "confirmDeletePostEventItem": "Vuoi davvero eliminare questo punto successivo all'evento? L'azione non può essere annullata.",
+  "confirmDeletePreEventItem": "Vuoi davvero eliminare questo punto precedente all'evento? L'azione non può essere annullata.",
+  "confirmDeleteResource": "Vuoi davvero eliminare questa risorsa? L'azione non può essere annullata.",
+  "confirmRemoveTemplate": "Vuoi davvero rimuovere questo modello? L'azione non può essere annullata.",
+  "delete": "Elimina",
+  "deleteAllAgendaItems": "Elimina tutti i punti dell'ordine del giorno",
+  "deleteAnnouncement": "Elimina annuncio",
+  "deleteEventAnnouncement": "Elimina annuncio dell'evento",
+  "deletePostEventItem": "Elimina punto successivo all'evento",
+  "deletePreEventItem": "Elimina punto precedente all'evento",
+  "deleteResource": "Elimina risorsa",
+  "keepEvent": "Mantieni evento",
+  "deleteAgendaItem": "Elimina il punto {title} dell'ordine del giorno",
+  "deleteAgendaItemGeneral": "Elimina punto dell'ordine del giorno",
+  "deleteComment": "Elimina commento",
+  "deleteOption": "Elimina opzione",
+  "deletePost": "Elimina post",
+  "deletePrerequisiteTemplate": "Elimina modello propedeutico",
+  "deleteTitleAgendaItem": "Elimina il punto $title dell'ordine del giorno",
+  "description": "Descrizione",
+  "devSettings": "Impostazioni sviluppatore",
+  "discard": "Scarta",
+  "displayIdWarning": "Il nome visualizzato nell'URL può contenere solo lettere, numeri e trattini.",
+  "donate": "Dona",
+  "donateAmount": "Dona ${amount}",
+  "donationSupportPrompt": "Se ti è piaciuto questo evento, sostieni {name}.",
+  "download": "Scarica",
+  "downloadComplete": "Download completato",
+  "downloadMembersData": "Scarica i dati dei membri",
+  "downloadMembersRegistrationData": "Scarica i dati di registrazione dei membri",
+  "duplicateAction": "Duplica",
+  "duplicateEvent": "Duplica evento",
+  "duplicateItem": "Duplica elemento",
+  "duplicateTemplate": "Duplica modello",
+  "edit": "Modifica",
+  "editEvent": "Modifica evento",
+  "editImage": "Modifica immagine",
+  "editItem": "Modifica elemento",
+  "editProfile": "Modifica profilo",
+  "editSettings": "Modifica impostazioni",
+  "editTemplate": "Modifica modello",
+  "editTheTemplate": "modifica il modello.",
+  "editYourAddressLink": "Modifica l'indirizzo",
+  "editYourEmailAddressLink": "Modifica il tuo indirizzo email",
+  "editYourProfile": "Modifica il tuo profilo",
+  "editingEventNotice": "Stai modificando un evento. \n",
+  "editingFutureInstancesNotice": "Se vuoi modificare le occorrenze future, ",
+  "email": "Email",
+  "emailAddressAlreadyInUse": "Hai già creato un account collegato a questo indirizzo email. Usa Accedi con email e fai clic su Password dimenticata se non la ricordi. Oppure registrati di nuovo con un indirizzo email diverso.",
+  "emailAddressAlreadyInUseLoginError": "Questa email è già in uso. Prova invece ad ",
+  "emailAndPasswordMismatch": "La combinazione di email e password non corrisponde a un account {appName}.",
+  "emailAndPasswordMismatchCheck": "Puoi controllare i dati inseriti e riprovare.",
+  "emailCannotBeUsedBody": "Questa email potrebbe essere già in uso su Frankly.",
+  "emailCannotBeUsedFieldError": "Questo indirizzo email non può essere usato.",
+  "emailCannotBeUsedTitle": "L'email inserita non può essere usata.",
+  "emailCannotBeVerifiedBodyAfterLink": " per ricevere aiuto.",
+  "emailCannotBeVerifiedBodyBeforeLink": "Qualcosa è andato storto. Riprova più tardi.\nAncora non riesci a verificare? ",
+  "emailCannotBeVerifiedTitle": "Al momento non è possibile verificare la tua email.",
+  "emailNotYetVerified": "Cerca nella tua casella di posta l'email di verifica e seleziona il link di verifica. Se non la trovi, potrebbe essere nella cartella spam. Puoi anche ",
+  "emailNotYetVerifiedHeader": "La tua email non è ancora stata verificata.",
+  "emailUpdatedResent": "Controlla la tua email per il messaggio di verifica.\n\nSe questo indirizzo non è già usato da un altro account, riceverai a breve un messaggio da no-reply@frankly.org. Se non compare nella posta in arrivo, controlla la cartella spam.",
+  "emailVerifiedInAnotherTab": "Ho verificato la mia email in un'altra finestra",
+  "endBreakoutRooms": "Chiudi le stanze dei sottogruppi",
+  "endBreakoutRoomsConfirm": "Vuoi davvero chiudere le stanze dei sottogruppi per tutti i partecipanti? \n\nTutti i partecipanti torneranno subito nella stanza principale.",
+  "endBreakouts": "Chiudi i sottogruppi",
+  "endMeeting": "Termina incontro",
+  "endMeetingConfirmation": "Terminare questo evento per tutti i partecipanti? Tutti verranno disconnessi.",
+  "endTime": "Ora di fine",
+  "enterAMessage": "Scrivi un messaggio",
+  "enterATitle": "Inserisci un titolo",
+  "enterAmount": "Inserisci l'importo",
+  "enterCategoryNum": "Inserisci la categoria {number}",
+  "enterEvent": "Entra nell'evento",
+  "enterHeadline": "Inserisci il titolo",
+  "enterImageTitle": "Inserisci il titolo dell'immagine",
+  "enterMessage": "Scrivi un messaggio",
+  "enterMessageExampleAfter": "Scrivi un messaggio (ad es. \"Compila questo sondaggio dopo l'evento\")",
+  "enterMessageExampleBefore": "Scrivi un messaggio (ad es. \"Compila questo sondaggio prima dell'evento\")",
+  "enterQuestionWithNumber": "Inserisci la domanda {number}",
+  "enterReason": "Inserisci il motivo",
+  "enterRoom": "Entra nella stanza",
+  "enterRoomNumber": "Es.: 2",
+  "enterUrl": "Inserisci URL",
+  "enterValidCommunityUrl": "Inserisci un URL della comunità valido",
+  "enterValidName": "Inserisci un nome valido",
+  "enterValidSocialUrl": "Inserisci un indirizzo web {platform} valido che includa “{url}”",
+  "enterValidWebsiteUrl": "Inserisci un indirizzo web valido (ad es. “https://nomesito.com”)",
+  "enterVideoTitle": "Inserisci il titolo del video",
+  "enterWaitingRoomText": "Inserisci il testo della sala d'attesa (facoltativo)",
+  "enterWaitingRoomTextOptional": "Inserisci il testo della sala d'attesa (facoltativo)",
+  "enterWord": "Inserisci una parola",
+  "enterWordCloudPrompt": "Inserisci la domanda per la nuvola di parole",
+  "enterWordCloudPromptHint": "Inserisci la domanda per la nuvola di parole",
+  "error": "Errore",
+  "errorCommunityNameEmpty": "Il nome della comunità non può essere vuoto",
+  "errorCommunityProfile": "Uno o più campi delle impostazioni del profilo devono essere modificati. Correggi gli errori e riprova. ",
+  "errorCommunityUrlEmpty": "L'URL della comunità non può essere vuoto",
+  "errorConnectingToRoom": "Si è verificato un errore durante la connessione alla stanza.",
+  "errorLoadingAnnouncements": "Si è verificato un errore durante il caricamento degli annunci",
+  "errorLoadingBreakoutRooms": "Qualcosa è andato storto durante il caricamento delle stanze dei sottogruppi. Ricarica la pagina",
+  "errorLoadingChatMessages": "Si è verificato un errore durante il caricamento dei messaggi della chat.",
+  "errorLoadingCommunities": "Qualcosa è andato storto durante il caricamento delle comunità. Ricarica la pagina.",
+  "errorLoadingEmail": "Errore durante il caricamento dell'email.",
+  "errorLoadingEventDetails": "Si è verificato un errore durante il caricamento dei dettagli dell'evento.",
+  "errorLoadingEvents": "Qualcosa è andato storto durante il caricamento degli eventi. Ricarica la pagina.",
+  "errorLoadingEventsRefresh": "Errore durante il caricamento degli eventi. Ricarica la pagina!",
+  "errorLoadingEventsShort": "Si è verificato un errore durante il caricamento degli eventi.",
+  "errorLoadingMemberships": "Qualcosa è andato storto durante il caricamento delle iscrizioni. Ricarica la pagina.",
+  "errorLoadingNotificationSettings": "Qualcosa è andato storto durante il caricamento delle impostazioni di notifica. Ricarica la pagina.",
+  "errorLoadingParticipants": "Qualcosa è andato storto durante il caricamento dei partecipanti. Ricarica la pagina.",
+  "errorLoadingProfileInfo": "Si è verificato un errore durante il caricamento delle informazioni del profilo.",
+  "errorLoadingRequests": "Qualcosa è andato storto durante il caricamento delle richieste. Ricarica la pagina.",
+  "errorLoadingTemplates": "Si è verificato un errore durante il caricamento dei modelli.",
+  "errorLoadingWordCloudResponses": "Errore durante il caricamento delle risposte della nuvola di parole",
+  "errorOccurred": "Si è verificato un errore",
+  "errorSettingUpEvent": "Si è verificato un errore durante la configurazione dell'evento. Ricarica la pagina.",
+  "eventData": "Dati dell'evento",
+  "eventDescription": "Descrizione dell'evento",
+  "eventDetails": "Dettagli dell'evento",
+  "eventEnded": "Evento terminato",
+  "eventFull": "COMPLETO",
+  "eventHasNotStartedYet": "L'evento non è ancora iniziato. A presto!",
+  "eventIsLocked": "Questo evento è bloccato",
+  "eventLocked": "Questo evento è bloccato",
+  "eventSettings": "Impostazioni dell'evento",
+  "eventSettingsDescription": "Definisci le impostazioni predefinite per gli eventi della tua comunità. Possono essere modificate per singoli eventi e modelli.",
+  "eventTabsContent": "event-tabs-content",
+  "eventTemplate": "Modello di evento",
+  "eventTitle": "Titolo dell'evento",
+  "eventWasNotEntered": "Non sei entrato nell'evento.",
+  "events": "Eventi",
+  "everyoneReadyToMoveOn": "Tutti sono pronti a proseguire.",
+  "ex2": "Es.: 2",
+  "exTwo": "Es.: 2",
+  "exceedsTwentyCharacterLimit": "Supera il limite di 20 caratteri",
+  "explorePlans": "Scopri i piani",
+  "explorePlansCta": "Scopri i piani",
+  "facebookUrl": "URL Facebook",
+  "facilitator": "Facilitatore",
+  "fakeParticipantCount": "Numero fittizio di partecipanti",
+  "featureOnCommunityHomepage": "In evidenza nella home page di {communityName}",
+  "featured": "In evidenza",
+  "featuredTags": "Tag in evidenza",
+  "featuredTemplatesAndEventsHint": "I modelli e gli eventi in evidenza compariranno in cima alla home page.",
+  "filter": "filtra",
+  "filterMemberListByName": "Filtra l'elenco dei membri per nome",
+  "findEventWithTemplate": "Trova un evento con questo modello.",
+  "finish": "Fine",
+  "finishRsvp": "Completa la registrazione",
+  "floatingChat": "Chat mobile",
+  "follow": "Segui",
+  "followCommunityAccess": "Segui {communityName} per accedere a tutti gli eventi e le risorse.",
+  "followCommunityButton": "Pulsante Segui comunità",
+  "followCommunityNamed": "Segui {communityName}",
+  "followRequestSent": "Richiesta di iscrizione inviata",
+  "followerRequest": "Richiesta di iscrizione",
+  "forgotAccountEmailOrNeedHelp": "Hai dimenticato l'email del tuo account o ti serve altro aiuto per accedere?",
+  "forgotEmail": "Hai dimenticato l'email associata al tuo account?",
+  "forgotPasswordEnterEmail": "Inserisci la tua email",
+  "forgotPasswordPrefix": "Password dimenticata?",
+  "forgotPasswordSuffix": "reimposta la password",
+  "forgotPasswordThen": "poi ",
+  "franklyLogo": "Logo Frankly",
+  "galleryView": "Vista galleria",
+  "getCustomColors": "Ottieni colori personalizzati ",
+  "goTo": "Vai a",
+  "googleCalendar": "Google Calendar",
+  "googleMeet": "Google Meet",
+  "gracePeriodMinutes": "Periodo di tolleranza (0-120 min):",
+  "headline": "Titolo",
+  "headlineCannotBeEmpty": "Il titolo non può essere vuoto",
+  "headlineIsRequired": "Il titolo è obbligatorio",
+  "helpCenter": "Centro assistenza",
+  "hideAgendaItem": "Nascondi punto dell'ordine del giorno",
+  "hidePassword": "Nascondi password",
+  "historyHeader": "CRONOLOGIA",
+  "homeWithAppName": "Home di {appName}",
+  "hostBeganRecording": "L'organizzatore sta registrando questo evento.\nDa questo momento riceverà una copia scaricabile\ndell'audio e del video.",
+  "hostMessagesWillShowHere": "Se l'organizzatore invia un messaggio, lo vedrai qui.",
+  "hostSendingToBreakout": "L'organizzatore ti sta inviando in una stanza di sottogruppo. Vuoi entrare nella stanza?",
+  "hostWillReceiveDownloadableCopy": "L'organizzatore riceverà una copia scaricabile dell'audio e del video.",
+  "hosted": "Con organizzatore",
+  "hostingOption": "Modalità di conduzione",
+  "hostless": "Senza organizzatore",
+  "howManyPeople": "Quante persone",
+  "howWasTheEvent": "Com'è andato l'evento?",
+  "iAgreeToThe": "Accetto i ",
+  "iCalCalendar": "Calendario iCal",
+  "illBeThere": "Ci sarò!",
+  "imReadyToMoveOn": "Sono pronto a proseguire",
+  "image": "Immagine",
+  "imageUrl": "URL dell'immagine",
+  "imageUrlIsNotSet": "(URL dell'immagine non impostato.)",
+  "imageUrlIsRequired": "L'URL dell'immagine è obbligatorio",
+  "imageUrlNotSet": "(URL dell'immagine non impostato.)",
+  "incorrectEmailOrPassword": "Email o password errate",
+  "initializationError": "Si è verificato un errore imprevisto durante l'inizializzazione.",
+  "instagramUrl": "URL Instagram",
+  "instantMeeting": "Incontro immediato",
+  "insteadSuffix": ".",
+  "interactiveEventsWithTemplates": "Crea rapidamente eventi interattivi usando i modelli. ",
+  "introBeforeBreakouts": "Circa {duration} di introduzione prima delle stanze dei sottogruppi",
+  "introImageVideo": "Immagine/video introduttivo",
+  "introLength": "Durata dell'introduzione",
+  "introText": "Testo introduttivo",
+  "introductionContent": "_Presentatevi! Ognuno ha un minuto per rispondere a una delle seguenti domande._\n\n* Qual è una cosa divertente che hai fatto di recente?\n* Qual è il tuo personaggio dei cartoni animati preferito e perché?\n* Qual è una cosa che vorresti realizzare nella vita?\n* Quale film NON ti è piaciuto?\n",
+  "introductions": "Presentazioni",
+  "invalidCharacters": "Caratteri non validi",
+  "invalidEmail": "Email non valida",
+  "items": "Elementi",
+  "joinCommunity": "Unirti a {communityName}?",
+  "joinEvent": "Partecipa all'evento",
+  "joinNow": "Partecipa ora",
+  "joinSpacePrompt": "Per partecipare devi essere membro di questo spazio. Vuoi unirti?",
+  "joinUppercase": "PARTECIPA",
+  "jumpTo": "Vai a",
+  "jumpToRoom": "Vai alla stanza",
+  "keepItShortHint": "Sii breve! Non vuoi che le persone passino troppo tempo a leggere.",
+  "kick": "Espelli",
+  "kickOutUser": "Espellere {displayName}?",
+  "kickReasonHint": "ad es. Sta cercando di sabotare l'evento",
+  "kickVoteConfirmation": "Vuoi davvero avviare una votazione per espellere {displayName}? Fallo solo se il partecipante si comporta in modo inappropriato.",
+  "kickVoteStarted": "{initiatorName} ha avviato una votazione per espellere {targetName} dall'evento. Vuoi espellerlo? Non potrà rientrare.",
+  "language": "Lingua",
+  "languageSelector": "Selettore della lingua",
+  "lastSession": "Ultima sessione",
+  "learnMore": "Scopri di più",
+  "leave": "Esci",
+  "leaveRoom": "Esci dalla stanza",
+  "leaveWithoutEnding": "Esci senza terminare",
+  "length": "Durata",
+  "less": "Meno",
+  "lightColorHex": "Colore chiaro HEX#",
+  "linkCopied": "Link copiato!",
+  "linkMustBeMp4": "Il link deve essere un MP4",
+  "linkedPayeeAccountEdit": "Modifica il conto beneficiario collegato",
+  "linkedPayeeAccountSet": "Imposta il conto beneficiario collegato",
+  "linkedinUrl": "URL LinkedIn",
+  "links": "Link",
+  "liveStreamSetupInstructions": "Quando sei pronto per iniziare lo streaming, inserisci l'URL e la chiave dello stream nelle impostazioni di streaming della tua applicazione (ad es. Zoom).",
+  "livestream": "Diretta streaming",
+  "loading": "Caricamento",
+  "loadingBreakoutRoomPleaseWait": "Caricamento della stanza del sottogruppo. Attendi...",
+  "loadingEllipsis": "Caricamento...",
+  "loadingRoomPleaseWait": "Caricamento della stanza. Attendi...",
+  "lockMeeting": "Blocca incontro",
+  "lockRoomPrompt": "Bloccare la stanza per impedire l'ingresso di nuovi iscritti?",
+  "locked": "Bloccato",
+  "logInInsteadLink": "Accedi con un account esistente",
+  "logInWithGoogle": "Accedi con Google",
+  "logInto": "Accedi a",
+  "logIntoApp": "Accedi a {appName}",
+  "loggingIn": "accedere",
+  "login": "Accedi",
+  "logo": "Logo",
+  "logout": "Esci",
+  "loopVideo": "Riproduci il video in loop",
+  "lowBandwidth": "Larghezza di banda ridotta",
+  "lowBandwidthExplanation": "Prova a spegnere la videocamera per un'esperienza più fluida",
+  "majorityOfParticipants": "La maggioranza dei partecipanti deve essere d'accordo per passare all'attività successiva dell'evento.",
+  "majorityOfParticipantsExample": "In questo evento, {count} delle {total} persone partecipanti devono indicare di essere pronte a proseguire prima di iniziare il punto successivo.",
+  "makeASuggestion": "Fai una proposta",
+  "makeThisSpacePrivate": "Rendi privato questo spazio",
+  "manageCommunity": "Gestisci comunità",
+  "manageJoinRequests": "Gestisci le richieste di adesione ({count})",
+  "maps": "Mappe",
+  "matchingOptions": "Opzioni di abbinamento",
+  "matchingQuestions": "Domande di abbinamento",
+  "maximum": "Massimo",
+  "meantToUseExistingAccount": "Volevi usare un account esistente?",
+  "meetingEndMessage": "L'incontro è terminato. Puoi chiudere questa finestra.",
+  "meetingEndWithFollowMessage": "L'incontro è terminato. Puoi chiudere questa finestra o visitare {name} per continuare la conversazione.",
+  "meetingGuideCard": "meeting-guide-card",
+  "meetingGuideEntryNotFound": "Voce della guida all'incontro non trovata.",
+  "meetingGuideTutorial": "Fai clic qui\nquando sei pronto\nper iniziare",
+  "member": "Membro",
+  "memberRolesHelpMessage": "Consulta il Centro assistenza per i dettagli sulle autorizzazioni di ciascun ruolo.",
+  "members": "Membri",
+  "memberships": "iscrizioni",
+  "message": "Messaggio",
+  "messageCannotBeEmpty": "Il messaggio non può essere vuoto",
+  "messageFrom": "Messaggio da",
+  "messageIsRequired": "Il messaggio è obbligatorio",
+  "messageParticipants": "Invia un messaggio ai partecipanti",
+  "messageRemoved": "Questo messaggio è stato rimosso.",
+  "messageTime": "Ora del messaggio",
+  "micAndCameraEnabled": "Microfono e videocamera sono attivi all'inizio della chiamata",
+  "micAndCameraEnabledNotHosted": "Microfono e videocamera verranno attivati all'avvio delle stanze dei sottogruppi",
+  "microphoneInput": "Ingresso microfono",
+  "microsoftTeams": "Microsoft Teams",
+  "mins": "min",
+  "miscellaneous": "Varie",
+  "modBadge": "MOD",
+  "moderator": "Moderatore",
+  "moreFromName": "Altro da {name}",
+  "moreUpcomingEvents": "Altri eventi in programma",
+  "movingOntoNextAgendaItem": "Passaggio al punto successivo dell'ordine del giorno",
+  "mustAddAtLeastTwoCategories": "Devi aggiungere almeno due (2) categorie.",
+  "mustBeAdminToAccessSection": "Per accedere a questa sezione devi aver effettuato l'accesso ed essere amministratore",
+  "mustBeLoggedInToAccessThisSection": "Per accedere a questa sezione devi aver effettuato l'accesso",
+  "mustBeValidHexColor": "Deve essere in formato HEX",
+  "mute": "Silenzia",
+  "muteAll": "Silenzia tutti",
+  "myCommunities": "Le mie comunità",
+  "myCustomEvent": "Il mio evento personalizzato",
+  "myEvents": "I miei eventi",
+  "myProfile": "Il mio profilo",
+  "myResponses": "Le mie risposte",
+  "myUpcomingEvents": "I miei prossimi eventi",
+  "name": "Nome",
+  "nameHintExample": "ad es. Maria Rossi",
+  "needHelp": "Ti serve aiuto? ",
+  "needHelpButton": "Ti serve aiuto?",
+  "needMoreHelp": "Ti serve altro aiuto? ",
+  "networkRequestBlocked": "Non siamo riusciti a raggiungere il server. Una VPN, un filtro DNS o un'estensione per la privacy o per il blocco degli annunci potrebbe bloccare le richieste. Prova con un'altra rete o un altro browser, oppure disattiva il blocco, poi riprova.",
+  "newAnnouncement": "Nuovo annuncio",
+  "newRoomNumber": "Nuovo numero di stanza:",
+  "newSubscription": "Nuovo abbonamento",
+  "newToApp": "Sei nuovo su {appName}?",
+  "newUserRegister": "Nuovo utente? Registrati",
+  "newestFirst": "Prima i più recenti",
+  "next": "Avanti",
+  "no": "No",
+  "noAccountFound": "Nessun account trovato. Prova ad accedere con un indirizzo email diverso. Oppure registrati con questo.",
+  "noAgendaForEvent": "Non c'è un ordine del giorno per questo evento.",
+  "noAnnouncementsSentYet": "Nessun annuncio ancora inviato",
+  "noAnnouncementsYet": "Ancora nessun annuncio.",
+  "noCameraAvailable": "Nessuna videocamera disponibile",
+  "noCameraDetected": "Nessuna videocamera rilevata",
+  "noCancel": "No, annulla",
+  "noChatDataForEvent": "Nessun dato della chat per questo evento.",
+  "noDescriptionForEvent": "Nessuna descrizione per questo evento",
+  "noDevicesFound": "Nessun dispositivo trovato.",
+  "noEvents": "Nessun evento",
+  "noEventsFound": "Nessun evento trovato",
+  "noFollowRequestsCurrently": "Al momento non ci sono richieste di iscrizione",
+  "noItems": "Nessun elemento: {name}",
+  "noLetThemStay": "No, lascialo restare",
+  "noMatchingMembersFound": "Nessun membro corrispondente trovato.",
+  "noMeetingGuideForThisMeeting": "Non c'è una guida per questo incontro",
+  "noMembersFoundToExport": "Nessun membro da esportare.",
+  "noMicrophoneAvailable": "Nessun microfono disponibile",
+  "noOneIsHereYet": "Non c'è ancora nessuno.",
+  "noOneIsHereYet1": "Non c'è ancora nessuno",
+  "noPendingJoinRequests": "Nessuna richiesta di adesione in sospeso",
+  "noPollsOrSuggestionsDataForEvent": "Nessun dato di sondaggi o proposte per questo evento.",
+  "noRoomsFound": "Nessuna stanza trovata.",
+  "noRoomsNeedHelp": "Nessuna stanza ha bisogno di aiuto.",
+  "noSkip": "No, salta",
+  "noTemplatesAvailable": "Nessun modello disponibile",
+  "noTemplatesFound": "Nessun modello trovato.",
+  "noThanks": "No, grazie",
+  "noTitle": "SENZA TITOLO",
+  "noUpcomingEvents": "Nessun evento in programma.",
+  "noUpcomingEventsMessage": "Non sei iscritto a nessun evento in programma.",
+  "none": "Nessuno",
+  "notAuthorized": "Spiacenti, non sei autorizzato a farlo.",
+  "notBillingManager": "Non sei il responsabile della fatturazione di nessuna comunità",
+  "notNow": "Non ora",
+  "notUserSignUp": "Non hai un account?",
+  "notifications": "Notifiche",
+  "notifyMeAboutNewAnnouncements": "Avvisami dei nuovi annunci",
+  "notifyMeAboutNewEvents": "Avvisami dei nuovi eventi",
+  "odometer": "Contatore",
+  "ofTotal": "di {count}",
+  "office365Calendar": "Calendario Office 365",
+  "ok": "Ok",
+  "onboardingBrandSpaceSubtitle": "Rendilo tuo con colori, immagini e loghi personalizzati",
+  "onboardingCreateStripeAccountSubtitle": "Abilita le donazioni per la tua comunità.",
+  "onboardingCreateTemplateSubtitle": "Di cosa vuoi parlare? Scegli un modello e struttura l'evento. ",
+  "onboardingHostEventSubtitle": "Puoi condurre l'evento o lasciare che i membri parlino direttamente tra loro. ",
+  "onboardingInviteSomeoneSubtitle": "Resta aggiornato su eventi in programma, risorse e altro.",
+  "onePerson": "1 persona",
+  "onlyOneFreeTextQuestionNotice": "Puoi aggiungere una sola domanda a risposta libera. Tutte le altre domande devono essere a scelta multipla.",
+  "openLink": "Apri link",
+  "optional": "Facoltativo",
+  "or": "Oppure",
+  "orCheckAndTryAgain": " oppure puoi controllare i dati inseriti e ",
+  "other": "Altro",
+  "otherDataDownload": "Sondaggi, proposte e chat possono essere scaricati dalla pagina dell'evento.",
+  "otherDataDownloadAction": "Vai alla pagina dell'evento",
+  "outlookCalendar": "Calendario Outlook",
+  "owner": "Proprietario",
+  "participant": "Partecipante",
+  "participantActions": "Azioni sul partecipante",
+  "participantActionsForUserWithId": "Azioni sul partecipante per l'utente con ID {userId}",
+  "participantCount": "{count} partecipanti",
+  "participantReassigned": "Partecipante riassegnato",
+  "participants": "Partecipanti",
+  "participantsLoadError": "Qualcosa è andato storto durante il caricamento dei partecipanti. Ricarica la pagina.",
+  "participantsReadyToMoveOn": "{readyCount} partecipanti su {participantCount} sono pronti a proseguire.",
+  "participantsSentToRoomsAt": "I partecipanti verranno inviati nelle stanze alle {time}.",
+  "participateInBreakoutAssignments": "Vuoi partecipare all'assegnazione delle stanze dei sottogruppi?",
+  "password": "Password",
+  "passwordInvalid": "La password non è valida. Fai clic su Password dimenticata per reimpostarla. Oppure registrati di nuovo con un indirizzo email diverso.",
+  "passwordRequirements": "Deve contenere almeno 12 caratteri, tra cui una lettera minuscola e una maiuscola.",
+  "passwordResetLinkSent": "Link per reimpostare la password inviato a {email}",
+  "pasteOrEnterAUrl": "Incolla o inserisci un URL",
+  "pasteOrEnterUrl": "Incolla o inserisci l'URL",
+  "paymentTerms": "Condizioni di pagamento",
+  "people": "persone",
+  "peopleReady": "persone pronte",
+  "peopleRequiredToMoveOn": "{count} persone su {total} necessarie per proseguire",
+  "permissionsAdminDescription": "Pieno controllo sulle impostazioni della comunità, sui ruoli dei membri e su tutti i contenuti.",
+  "permissionsFacilitatorDescription": "Può programmare e condurre eventi basati su modelli esistenti.",
+  "permissionsMemberDescription": "Una persona che si è unita alla comunità. Può partecipare agli eventi, creare post e ricevere gli annunci della comunità.",
+  "permissionsModeratorDescription": "Può creare e modificare modelli ed eventi, rimuovere contenuti indesiderati, spostare i partecipanti tra le stanze e rispondere alle richieste di aiuto.",
+  "permissionsOwnerDescription": "Tutte le funzioni di amministratore, più la possibilità di aggiungere e rimuovere altri amministratori.",
+  "person": "persona",
+  "pickAColor": "Scegli un colore",
+  "pin": "Fissa",
+  "playsAt": "In riproduzione alle {time}",
+  "pleaseAddSomeAnswers": "Aggiungi alcune risposte",
+  "pleaseAnswerQuestions": "Rispondi ad alcune domande così potremo assegnarti al gruppo giusto.",
+  "pleaseCompleteAllYourQuestionsAndAnswers": "Completa tutte le domande e le risposte!",
+  "pleaseCompletePreviousQuestionAndBothAnswers": "Completa la domanda precedente ed entrambe le risposte",
+  "pleaseConfirmAvailability": "Conferma di essere disponibile alle {eventTime} del {eventDate} per partecipare a questo evento.",
+  "pleaseEnterPassword": "Inserisci una password",
+  "pleaseEnterValidAmount": "Inserisci un importo valido",
+  "pleaseEnterValidEmail": "Inserisci un indirizzo email valido.",
+  "pleaseEnterValidPassword": "Inserisci una password valida",
+  "pleaseEnterValidUrl": "Inserisci un URL valido.",
+  "pleaseFixErrorsBeforeSaving": "Correggi gli errori del modulo prima di salvare.",
+  "pleaseLogInOrSignUp": "Accedi o registrati",
+  "pleaseProvideAdditionalFeedbackFor": "Lascia qui ulteriori commenti per {communityName}.",
+  "pleaseProvideFeedbackFor": "Dedica un momento a lasciare un commento per {communityName}.",
+  "pleaseRemoveDuplicateAnswers": "Rimuovi le risposte duplicate.",
+  "pollQuestion": "Domanda del sondaggio",
+  "pollsSuggestionsData": "Dati di sondaggi e proposte",
+  "postAction": "Pubblica",
+  "postEvent": "Dopo l'evento",
+  "postHasBeenCreated": "Il post è stato creato",
+  "postHasBeenUpdated": "Il post è stato aggiornato",
+  "postWasDeleted": "Il post è stato eliminato.",
+  "posts": "Post",
+  "preEvent": "Prima dell'evento",
+  "prereqRequired": "Requisito necessario",
+  "prerequisiteRequired": "Requisito necessario",
+  "prerequisiteTemplate": "Modello propedeutico",
+  "presets": "Preimpostazioni",
+  "pressToPromote": "Premi per promuovere",
+  "preview": "Anteprima",
+  "previewAgenda": "Anteprima dell'ordine del giorno",
+  "previewVideo": "Anteprima del video",
+  "primaryContent": "primary-content",
+  "privacyPolicy": "Informativa sulla privacy",
+  "privateVisibility": "Privato",
+  "profile": "Profilo",
+  "profileButton": "Pulsante del profilo",
+  "profileUpdated": "Profilo aggiornato",
+  "proposeToRemoveUser": "Proporre di rimuovere l'utente?",
+  "proposeToRemoveUserAction": "Proponi di rimuovere l'utente",
+  "publicOrPrivate": "Pubblico o privato?",
+  "publicVisibility": "Pubblico",
+  "question": "Domanda",
+  "questionDeleted": "Domanda eliminata!",
+  "questionGoesHere": "Scrivi qui la domanda",
+  "questionIsRequired": "La domanda è obbligatoria",
+  "questionSaved": "Domanda salvata!",
+  "questionTypeFreeText": "Risposta libera",
+  "questionTypeMultipleChoice": "Scelta multipla",
+  "questionWithNumber": "Domanda {number}",
+  "raiseHandJoinSpeakerQueue": "Alza la mano per metterti in coda per parlare",
+  "raiseHandToJoin": "Alza la mano per metterti in coda per parlare",
+  "raiseHandToJoinSpeakerQueue": "Alza la mano per metterti in coda per parlare",
+  "raiseYourHandToJoinTheSpeakerQueue": "Alza la mano per metterti in coda per parlare",
+  "randomlyAssign": "Assegna in modo casuale",
+  "reactivate": "Riattiva",
+  "readMore": "Leggi di più",
+  "ready": "Pronto",
+  "readyIn": "Saremo pronti tra:",
+  "reassign": "Riassegna",
+  "reassignUser": "Riassegna {displayName}",
+  "reassignedToRoom": "Riassegnato alla stanza {roomName}",
+  "recentRooms": "Stanze recenti",
+  "record": "Registrazione",
+  "recording": "Registrazioni",
+  "recordingIndicator": "Registrazione",
+  "recordingPreparing": "Preparazione della registrazione...",
+  "recordingStatusChecking": "(verifica...)",
+  "recordingStatusFailed": "(non riuscita)",
+  "recordingStatusFile": "file",
+  "recordingStatusFiles": "file",
+  "recordingStatusInProgress": "Registrazione in corso",
+  "recordingStatusParts": "({count} parti)",
+  "recordingStatusPreparing": "(preparazione...)",
+  "recordingStatusProcessing": "Elaborazione delle registrazioni",
+  "refresh": "Aggiorna",
+  "refreshConnection": "Aggiorna connessione",
+  "refreshTemplate": "Aggiorna modello",
+  "registered": "Iscritto",
+  "registrantList": "Elenco degli iscritti",
+  "registrationCountLabel": "{count} {count, plural, =1{iscrizione} other{iscrizioni}}",
+  "registrationCountWithActive": "{regCount} iscrizioni ({activeCount} attive)",
+  "registrationCountWithAttended": "{regCount} iscrizioni ({attendedCount} presenti)",
+  "registrationDataDownload": "Iscrizioni",
+  "reload": "Ricarica",
+  "remove": "Rimuovi",
+  "removeParticipant": "Rimuovi partecipante",
+  "removeSuggestion": "Rimuovi proposta",
+  "removeTemplate": "Rimuovi modello",
+  "removedFromEvent": "Sei stato rimosso da questo evento e non puoi rientrare.",
+  "reorderingNotSavedUntilQuestionsCompleted": "Il nuovo ordine non viene salvato finché tutte le domande non sono complete.",
+  "reply": "Rispondi",
+  "requestToFollow": "Chiedi di iscriverti",
+  "requests": "Richieste",
+  "required": "Obbligatorio",
+  "requiredToMoveOn": "necessari per proseguire",
+  "resendCooldownLabel": "{label} ({seconds}s)",
+  "resendEmailAndTryAgain": "Invia di nuovo l'email di verifica e riprova.",
+  "resendVerificationEmail": "Invia di nuovo l'email",
+  "resendVerificationEmailLink": "inviare di nuovo l'email.",
+  "resetEventToTemplateWarning": "L'evento verrà ripristinato al modello originale. L'elenco dei partecipanti non verrà modificato.",
+  "resetGuide": "Ripristina guida",
+  "resetMeetingConfirm": "Verranno eliminati tutti i dati esistenti dell'incontro. Vuoi davvero ripristinare?",
+  "resources": "Risorse",
+  "restoreSettings": "Ripristina impostazioni predefinite",
+  "rewatch": "Guarda di nuovo",
+  "role": "Ruolo",
+  "roleAdmin": "Amministratore",
+  "roleAttendee": "Partecipante",
+  "roleFacilitator": "Facilitatore",
+  "roleMember": "Membro",
+  "roleModerator": "Moderatore",
+  "roleOwner": "Proprietario",
+  "rolesTooltip": "I ruoli dei membri determinano autorizzazioni e \naccesso all'interno della comunità.",
+  "roomNumber": "Numero della stanza",
+  "roomsCountMayChange": "Il numero di stanze può cambiare se alcuni partecipanti escono.",
+  "rsvp": "Iscriviti",
+  "save": "Salva",
+  "saveAgendaItem": "Salva punto dell'ordine del giorno",
+  "saveAndClose": "Salva e chiudi",
+  "saveAndJoin": "Salva e partecipa",
+  "saveChangesQuestion": "Salvare le modifiche?",
+  "saveEvent": "Salva evento",
+  "saveSettings": "Salva impostazioni",
+  "saveTemplate": "Salva modello",
+  "saved": "Salvato",
+  "saySomething": "Scrivi qualcosa",
+  "scheduledEvent": "Evento programmato",
+  "search": "Cerca",
+  "searchEvents": "Cerca eventi",
+  "searchTemplates": "Cerca modelli",
+  "sec": "Sec",
+  "sectionNotFilledYet": "Questa sezione non è ancora stata compilata.",
+  "seeAll": "Vedi tutto",
+  "seeManagingYourCommunity": "Per i dettagli consulta Gestire la tua comunità.",
+  "seeMore": "Vedi altro",
+  "seeMoreEvents": "Vedi altri eventi",
+  "selectADay": "Seleziona un giorno",
+  "selectATime": "Seleziona un orario",
+  "selectAudioInputDevice": "Seleziona il dispositivo di ingresso audio",
+  "selectData": "Seleziona i dati",
+  "selectLanguage": "Seleziona la lingua",
+  "selectMaxParticipantCount": "Seleziona il numero massimo di partecipanti",
+  "selectSpace": "Seleziona lo spazio:",
+  "selectVideoInput": "Seleziona l'ingresso video",
+  "selectedColorsContrastError": "I colori selezionati non hanno un contrasto sufficiente. Scegli colori diversi.",
+  "send": "Invia",
+  "sendMessage": "Invia messaggio",
+  "sendMessageToAllParticipantsInGroup": "Invia un messaggio a tutti i partecipanti del gruppo",
+  "sendVerification": "Invia verifica",
+  "sessionExpiredSignInAgain": "La sessione è scaduta. Accedi di nuovo.",
+  "setPayeeAccountDetails": "Imposta i dati del conto beneficiario",
+  "setYourPayeeAccountDetails": "Imposta i dati del tuo conto beneficiario",
+  "settingAgendaPreview": "Anteprima dell'ordine del giorno",
+  "settingAllowMembersToCreateEvents": "Consenti ai membri di creare eventi",
+  "settingAllowMembersToCreateTemplates": "Consenti ai membri di creare modelli",
+  "settingAllowUsersToDonateFunds": "Consenti agli utenti di fare donazioni",
+  "settingEnableWeeklyEmailDigestsOfUpcomingEvents": "Attiva il riepilogo settimanale via email degli eventi in programma",
+  "settingHelperAgendaPreview": "Rende visibile l'ordine del giorno nella pagina di presentazione dell'evento. Se disattivato, l'ordine del giorno è visibile solo durante la sessione.",
+  "settingHelperChat": "Consente ai partecipanti di scambiarsi messaggi nelle pagine di presentazione degli eventi e durante gli eventi, anche nei sottogruppi.",
+  "settingHelperDonationWarning": "Il tuo conto beneficiario non è stato configurato completamente, quindi al momento le donazioni non verranno accettate. Potrebbe essere necessario collegare un conto bancario o accettare i termini di servizio di Stripe.",
+  "settingHelperEnableWeeklyEmail": "Invia automaticamente ai membri un riepilogo settimanale degli eventi in programma per tenerli informati e coinvolti.",
+  "settingHelperFloatingChat": "Mostra fumetti temporanei di notifica della chat nella parte inferiore dello schermo durante gli eventi.",
+  "settingHelperMemberEvents": "Consente ai membri della comunità di creare e condurre eventi usando i modelli della tua comunità.",
+  "settingHelperMemberTemplates": "Consente ai membri di creare e salvare modelli di evento riutilizzabili all'interno della tua comunità.",
+  "settingHelperRecord": "Registra il video dell'evento, che gli amministratori potranno scaricare in seguito. Comprende sia la stanza principale sia le registrazioni dei sottogruppi.",
+  "settingHelperRequireMembershipApproval": "Tutte le richieste di adesione devono essere esaminate e approvate dagli amministratori della comunità prima di concedere l'accesso. La partecipazione agli eventi sarà riservata ai membri.",
+  "settingHelperTalkTimer": "Mostra ai partecipanti un indicatore del tempo di parola e invia leggeri promemoria per favorire una discussione equilibrata.",
+  "settingRequireApprovalForNewMembers": "Richiedi l'approvazione dei nuovi membri",
+  "settings": "Impostazioni",
+  "settingsFor": "Impostazioni di {communityName}",
+  "share": "Condividi",
+  "shareYourCommunityWithOthers": "Condividi la tua comunità con altre persone",
+  "showAgendaItem": "Mostra punto dell'ordine del giorno",
+  "showAnnouncementsButton": "Pulsante Mostra annunci",
+  "showOptions": "Mostra opzioni",
+  "showPassword": "Mostra password",
+  "showQuestions": "Mostra domande",
+  "showResults": "Mostra risultati",
+  "showSidebarButton": "Pulsante Mostra barra laterale",
+  "sidebarFollowCommunityButton": "Pulsante Segui comunità nella barra laterale",
+  "sidebarUnfollowButton": "Pulsante Smetti di seguire nella barra laterale",
+  "signIn": "Accedi",
+  "signInToApp": "Accedi a {appName}",
+  "signInWithEmail": "Accedi con email",
+  "signOut": "Esci",
+  "signUp": "Registrati",
+  "signUpOrSignInToContinue": "Registrati (o accedi con un account esistente) per continuare.",
+  "signUpToGetStarted": "Registrati per iniziare.",
+  "signUpWithEmail": "Registrati con email",
+  "signUpWithGoogle": "Registrati con Google",
+  "signedOutRefreshPrompt": "Sei stato disconnesso. Ricarica la pagina per accedere di nuovo",
+  "signingUp": "registrarti",
+  "skip": "Salta",
+  "skipStripeAccountSetupForNow": "Salta per ora la configurazione dell'account Stripe",
+  "smartMatch": "Abbinamento intelligente",
+  "smartMatchParticipants": "Abbinamento intelligente dei partecipanti",
+  "socialFacebook": "URL Facebook",
+  "socialInstagram": "URL Instagram",
+  "socialLinkedIn": "URL LinkedIn",
+  "socialTwitter": "URL Twitter",
+  "someStillFinishingVideo": "Alcune persone stanno ancora finendo di guardare il video.",
+  "somethingWentWrong": "Qualcosa è andato storto",
+  "somethingWentWrongLoadingCommunity": "Qualcosa è andato storto durante il caricamento di questa comunità.",
+  "somethingWentWrongLoadingEvents": "Qualcosa è andato storto durante il caricamento degli eventi.",
+  "somethingWentWrongLoadingRoom": "Qualcosa è andato storto durante il caricamento della stanza. Ricarica la pagina!",
+  "somethingWentWrongLongMiddle": "Ricarica la pagina e prova ad accedere di nuovo a Frankly.\n\nSe il problema persiste, puoi",
+  "somethingWentWrongLongPrefix": "Ci dispiace, qualcosa è andato storto.",
+  "somethingWentWrongLongSuffix": "contattare l'assistenza",
+  "somethingWentWrongTryAgain": "Qualcosa è andato storto. Riprova.",
+  "sorryVimeoVideoLookupFailed": "Spiacenti, la ricerca del video Vimeo non è riuscita.",
+  "sorryYoutubeVideoLookupFailed": "Spiacenti, la ricerca del video YouTube non è riuscita.",
+  "spaceNotAllowed": "Spazi non consentiti",
+  "spreadTheWord": "PASSA PAROLA",
+  "stageView": "Vista palco",
+  "start": "Inizia",
+  "startCommunity": "Avvia una comunità",
+  "startEvent": "Avvia evento",
+  "startTime": "Ora di inizio",
+  "startVideo": "Avvia video",
+  "startingNextAgendaItem": "Avvio del punto successivo dell'ordine del giorno",
+  "startsTomorrow": "Inizia domani",
+  "stepXOfY": "PASSO {currentIndex} DI {lastIndex}",
+  "stopVideo": "Interrompi video",
+  "streamKey": "Chiave dello stream:",
+  "streamKeyWarning": "ATTENZIONE: chiunque abbia questa chiave può trasmettere contenuti sul tuo stream. Tienila segreta.",
+  "streamUrl": "URL dello stream:",
+  "streamWaitingText": "Lo stream comparirà qui quando sarà attivo.",
+  "submitChatButton": "Pulsante Invia chat",
+  "submitMessageButton": "Pulsante Invia messaggio",
+  "submitTagButton": "Invia",
+  "suggest": "Proponi",
+  "suggestAgendaItemHint": "Puoi proporre un punto dell'ordine del giorno e tutti possono votarlo",
+  "suggestionCannotBeEmpty": "La proposta non può essere vuota",
+  "suggestions": "Proposte",
+  "suggestionsWillShowUpHere": "Le proposte compariranno qui",
+  "tag": "Tag",
+  "tagline": "Slogan",
+  "taglineHint": "Es.: Proteggere la Terra da tutti gli invasori",
+  "tags": "Tag",
+  "takeRateDescription": "Con il piano gratuito, su tutti i pagamenti degli utenti finali si applica una commissione del {percentage}%. Passa a un piano superiore per una tariffa più bassa.",
+  "targetParticipantsPerRoom": "Partecipanti previsti\nper stanza",
+  "targetSize": "Dimensione prevista",
+  "targetSizeQuestion": "Dimensione prevista?",
+  "template": "Modello",
+  "templateName": "Nome del modello",
+  "templateSettings": "Impostazioni del modello",
+  "templates": "Modelli",
+  "termsAgreementPrefix": "Accedendo, registrandomi o usando {appName}, accetto di essere vincolato dai ",
+  "termsOfService": "Termini di servizio di {appName}",
+  "textCopied": "Testo copiato!",
+  "textTitle": "Titolo del testo",
+  "thatsIt": "Ecco fatto!",
+  "theme": "Tema",
+  "thereWasAnErrorLoadingEventTemplates": "Si è verificato un errore durante il caricamento dei modelli di evento.",
+  "thisEventIsBeingRecorded": "Questo evento viene registrato.",
+  "thisEventIsLocked": "Questo evento è bloccato",
+  "thisEventIsNowBeingRecorded": "Da questo momento l'evento\nviene registrato.",
+  "thisUrlWasNotFound": "Questo URL non è stato trovato.",
+  "thisUser": "questo utente",
+  "thisWillUnsubscribeFromUpdates": "Verrà annullata l'iscrizione a questi aggiornamenti di {appName}:",
+  "time": "Ora",
+  "timeShownIn": "Orario indicato in {timezone}",
+  "title": "Titolo",
+  "titleCannotBeEmpty": "Il titolo non può essere vuoto",
+  "titleIsRequired": "Il titolo è obbligatorio",
+  "tooManyRequests": "Troppe richieste non riuscite. Riprova più tardi.",
+  "transcription": "Trascrizione",
+  "transcriptsCsv": "Trascrizioni (CSV)",
+  "transcriptsNotAvailable": "Nessuna trascrizione ancora disponibile.",
+  "troubleshoot": "Risoluzione dei problemi",
+  "troubleshootingGuide": "Guida alla risoluzione dei problemi",
+  "tryAgain": "Riprova",
+  "tryAgainLater": " e riprova più tardi",
+  "tryAgainLink": "riprovare",
+  "turnOnAudioVideo": "Attivare audio e video?",
+  "twitterUrl": "URL Twitter",
+  "typeSomething": "Scrivi qualcosa",
+  "unfollow": "Smetti di seguire",
+  "uniqueUrlDisplayName": "Nome univoco visualizzato nell'URL (facoltativo)",
+  "uniqueUrlDisplayNameOptional": "Nome univoco visualizzato nell'URL (facoltativo)",
+  "unknownUser": "Utente sconosciuto",
+  "unlockMeeting": "Sblocca incontro",
+  "unmute": "Riattiva audio",
+  "unnamedCommunity": "Comunità senza nome",
+  "unpin": "Non fissare più",
+  "unsubscribeNow": "Annulla l'iscrizione ora",
+  "upcomingEvent": "Evento in programma",
+  "upcomingEvents": "Eventi in programma",
+  "upcomingHeader": "IN PROGRAMMA",
+  "updateAction": "Aggiorna",
+  "updateBilling": "Aggiorna la fatturazione",
+  "updateButton": "Aggiorna",
+  "updateEmail": "Aggiorna email",
+  "updateEvent": "Aggiorna evento",
+  "updatePlan": "Aggiorna piano",
+  "updatePost": "Aggiorna post",
+  "updateProfile": "Aggiorna profilo",
+  "updateTemplate": "Aggiorna modello",
+  "updateToPlan": "Passa al piano {name}",
+  "upgrade": "Passa a un piano superiore",
+  "upgradeForAccess": "Passa a un piano superiore per accedere",
+  "upgradeForMore": "Passa a un piano superiore per avere di più",
+  "upload": "Carica",
+  "uploadImage": "Carica immagine",
+  "uploadNewImage": "Carica nuova immagine",
+  "upvoteDownvoteSuggestions": "Puoi votare a favore o contro i punti proposti per l'ordine del giorno da discutere",
+  "urlCannotBeEmptyIfAttributesAreEntered": "L'URL non può essere vuoto se sono stati inseriti alcuni attributi",
+  "urlIsNotValid": "L'URL non è valido",
+  "urlParameter": "Parametro URL",
+  "urlParameterCannotBeEmpty": "Il parametro URL non può essere vuoto",
+  "urlPreview": "Anteprima dell'URL",
+  "useDarkerAccentColor": "Usa un colore di accento più scuro.",
+  "useDarkerBackgroundColor": "Usa un colore di sfondo più scuro.",
+  "useLighterAccentColor": "Usa un colore di accento più chiaro.",
+  "useLighterBackgroundColor": "Usa un colore di sfondo più chiaro.",
+  "usersAreInBreakoutRooms": "Gli utenti sono nelle stanze dei sottogruppi.",
+  "verificationAccountInstructions": "Usa il link nell'email per verificare e continuare.",
+  "verificationEmailResent": "Email di verifica inviata di nuovo a {email}.",
+  "verificationEmailSent": "Abbiamo inviato un'email di verifica a {email}. \n Per verificare il tuo account e continuare, usa il link nell'email.",
+  "verificationEmailSentTo": "Abbiamo inviato un'email di verifica a {email}.",
+  "verificationLinkExpired": "Il link di verifica è scaduto. Richiedine uno nuovo.",
+  "verificationLinkExpiredTitle": "Il link di verifica è scaduto.",
+  "verificationLinkExpiresIn": "Il link in questa email scadrà tra 30 minuti.",
+  "verifyYourEmail": "Verifica la tua email",
+  "video": "Video",
+  "videoDeviceUpdated": "Dispositivo video aggiornato.",
+  "videoDisabled": "Video disattivato",
+  "videoElement": "{label}-video-element",
+  "videoInputDevice": "Dispositivo di ingresso video:",
+  "videoPreview": "Anteprima video",
+  "videoTabUpload": "CARICA",
+  "videoTabUrl": "URL",
+  "videoTabVimeo": "VIMEO",
+  "videoTabYoutube": "YOUTUBE",
+  "videoUpdating": "Aggiornamento del video dell'incontro...",
+  "videoUrlIsRequired": "L'URL del video è obbligatorio",
+  "view": "Visualizza",
+  "viewCurrentRoom": "Visualizza stanza attuale",
+  "viewMoreTemplates": "Visualizza altri modelli",
+  "viewProfile": "Visualizza profilo",
+  "vimeoUrl": "URL Vimeo",
+  "vimeoVideoLookupFailed": "Spiacenti, la ricerca del video Vimeo non è riuscita.",
+  "waitingRoom": "Sala d'attesa",
+  "waitingRoomImageVideo": "Immagine/video della sala d'attesa",
+  "websiteUrl": "URL del sito web",
+  "welcome": "Benvenuto su Frankly",
+  "welcomeClickToEnterEvent": "Benvenuto! Fai clic qui per entrare nell'evento:",
+  "welcomeName": "Benvenuto, {name}",
+  "welcomeToApp": "Benvenuto su {appName}",
+  "whatMessageToShowParticipantsAfter": "Quale messaggio vuoi mostrare ai partecipanti dopo l'evento?",
+  "whatMessageToShowParticipantsBefore": "Quale messaggio vuoi mostrare ai partecipanti prima dell'evento?",
+  "whenNewEventsAreAdded": "Quando verranno aggiunti nuovi eventi, li vedrai qui.",
+  "whenNewItemsAdded": "Quando verranno aggiunti nuovi elementi ({name}), li vedrai qui.",
+  "whenYouUpgrade": "quando passi a un piano superiore",
+  "wordCloud": "Nuvola di parole",
+  "wordCloudDescription": "Ai partecipanti verrà chiesto di rispondere con un elenco di parole o brevi frasi.",
+  "wordCloudLabelText": "Domanda per la nuvola di parole",
+  "wordCloudParticipantsInfo": "Ai partecipanti verrà chiesto di rispondere con un elenco di parole o brevi frasi",
+  "wordCloudPrompt": "Domanda per la nuvola di parole",
+  "wordCloudPromptRequired": "La domanda per la nuvola di parole è obbligatoria",
+  "wordList": "Elenco di parole",
+  "wouldYouLikeToTurnOnAv": "Vuoi attivare audio e video?",
+  "wrongEmail": "Email errata? Modifica",
+  "wrongEmailEditAddress": "(Volevi usare un indirizzo diverso per il tuo account? Modifica l'indirizzo.)",
+  "yes": "Sì",
+  "yesCancel": "Sì, annulla",
+  "yesCancelPlan": "Sì, annulla il piano",
+  "yesClear": "Sì, cancella",
+  "yesDelete": "Sì, elimina",
+  "yesJoin": "Sì, partecipa",
+  "yesJoinCommunity": "Sì, mi unisco!",
+  "yesKickThemOut": "Sì, espellilo",
+  "yesPollParticipants": "Sì, chiedi ai partecipanti",
+  "yesRefresh": "Sì, aggiorna",
+  "yesUpdatePlan": "Sì, aggiorna il piano",
+  "you": "Tu",
+  "youAreInTheWaitingRoom": "Sei nella sala d'attesa.",
+  "youAreInWaitingRoom": "Sei nella sala d'attesa.",
+  "youCanChangeThisLater": "Puoi modificarlo in seguito",
+  "youHaveUnsubscribedFromUpdates": "Hai annullato l'iscrizione agli aggiornamenti di {appName}.",
+  "youHaventJoinedAnyCommunities": "Non ti sei unito a nessuna comunità.",
+  "youLeftTheEvent": "Hai lasciato l'evento.",
+  "youNeedToBeLoggedInToDoThis": "Per farlo devi aver effettuato l'accesso.",
+  "youWereRemovedFromThisEventAndCannotRejoin": "Sei stato rimosso da questo evento e non puoi rientrare.",
+  "yourChangesToProfileCantBeSaved": "Non è possibile salvare le modifiche al profilo",
+  "yourEvent": "Il tuo evento",
+  "yourName": "Il tuo nome",
+  "youreReadyToMoveOn": "Sei pronto a proseguire",
+  "youtubeUrl": "URL YouTube",
+  "youtubeVideoLookupFailed": "Spiacenti, la ricerca del video YouTube non è riuscita.",
+  "zoom": "Zoom"
+}

@@ -42,6 +42,22 @@ void main() {
       );
     });
 
+    testWidgets('Italian localization works', (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: Locale('it'),
+          home: Scaffold(body: SizedBox()),
+        ),
+      );
+
+      final l10n = AppLocalizations.of(tester.element(find.byType(SizedBox)))!;
+
+      expect(l10n.yes, equals('Sì'));
+      expect(l10n.thisEventIsBeingRecorded, equals('Questo evento viene registrato.'));
+    });
+
     testWidgets('Spanish localization works', (WidgetTester tester) async {
       await tester.pumpWidget(
         const MaterialApp(

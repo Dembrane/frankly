@@ -38,6 +38,17 @@ void main() {
       expect(find.text('简体中文'), findsOneWidget);
       expect(find.text('臺灣華文'), findsOneWidget);
       expect(find.text('Español'), findsOneWidget);
+      expect(find.text('Italiano'), findsOneWidget);
+    });
+
+    testWidgets('selecting Italian updates locale', (WidgetTester tester) async {
+      await tester.pumpWidget(createTestWidget());
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Italiano'));
+      await tester.pumpAndSettle();
+
+      expect(localeProvider.locale?.languageCode, equals('it'));
     });
 
     testWidgets('selecting language updates locale', (WidgetTester tester) async {

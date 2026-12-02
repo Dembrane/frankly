@@ -51,6 +51,14 @@ class LanguageSelector extends StatelessWidget {
           currentLocale,
           localeProvider,
         ),
+        const SizedBox(height: 8),
+        _buildLanguageOption(
+          context,
+          'Italiano',
+          const Locale('it'),
+          currentLocale,
+          localeProvider,
+        ),
       ],
     );
   }
