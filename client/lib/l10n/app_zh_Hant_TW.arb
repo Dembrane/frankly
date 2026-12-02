@@ -1323,6 +1323,7 @@
   "templates": "模板",
   "termsAgreementPrefix": "通過登入、註冊或使用 {appName}，我同意遵守 ",
   "termsOfService": "{appName} 的服務條款",
+  "termsAndPrivacyJoiner": "和",
   "textCopied": "文字已複製！",
   "textTitle": "文字標題",
   "thatsIt": "就這些！",

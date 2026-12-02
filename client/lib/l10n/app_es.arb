@@ -1321,6 +1321,7 @@
   "templates": "Plantillas",
   "termsAgreementPrefix": "Al iniciar sesión, registrarme o usar {appName}, acepto estar sujeto a los ",
   "termsOfService": "Términos de servicio de {appName}",
+  "termsAndPrivacyJoiner": " y la ",
   "textCopied": "¡Texto copiado!",
   "textTitle": "Título de texto",
   "thatsIt": "¡Eso es todo!",

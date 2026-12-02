@@ -357,6 +357,9 @@ SIDEBAR_FOOTER=
 COPYRIGHT_STATEMENT=
 TERMS_URL=
 PRIVACY_POLICY_URL=
+# Set to true to require an active "I agree" tick before sign-in or sign-up
+# (needed where consent is the GDPR legal basis, e.g. EU research projects).
+REQUIRE_TERMS_CONSENT=false
 # ... (see .env.hosted.example for full list)
 ```
 

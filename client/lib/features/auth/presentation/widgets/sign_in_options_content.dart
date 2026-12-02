@@ -244,6 +244,7 @@ class SignInOptionsContent extends StatefulWidget {
   static const passwordTextFieldKey = Key('input-password');
   static const buttonSubmitKey = Key('submit-button');
   static const buttonGoogleKey = Key('google-button');
+  static const termsCheckboxKey = Key('terms-checkbox');
 
   final bool showSignUp;
   final bool inModal;
@@ -260,6 +261,10 @@ class _SignInOptionsContentState extends State<SignInOptionsContent> {
   late bool _showPassword = false;
   // This is used to ignore password validation when user is asking to reset password
   late bool _ignorePassword = false;
+
+  /// When [Environment.requireTermsConsent] is set, sign-in and sign-up stay
+  /// disabled until the user actively ticks the terms box (GDPR Art. 7).
+  bool _termsAccepted = !Environment.requireTermsConsent;
   late String _formError = '';
   late String _formMessage = '';
 
@@ -560,12 +565,14 @@ class _SignInOptionsContentState extends State<SignInOptionsContent> {
             SizedBox(height: 20),
             ActionButton(
               key: SignInOptionsContent.buttonSubmitKey,
-              onPressed: () => authMessageOnError(
-                _onSubmit,
-                errorCallback: (error, code) => setState(
-                  () => _formError = code,
-                ),
-              ),
+              onPressed: !_termsAccepted
+                  ? null
+                  : () => authMessageOnError(
+                        _onSubmit,
+                        errorCallback: (error, code) => setState(
+                          () => _formError = code,
+                        ),
+                      ),
               type: ActionButtonType.filled,
               expand: true,
               textColor: Colors.white,
@@ -590,7 +597,9 @@ class _SignInOptionsContentState extends State<SignInOptionsContent> {
         key: SignInOptionsContent.buttonGoogleKey,
         expand: true,
         maxTextWidth: googleButtonWidth,
-        onPressed: () => context.read<UserService>().signInWithGoogle(),
+        onPressed: !_termsAccepted
+            ? null
+            : () => context.read<UserService>().signInWithGoogle(),
         type: ActionButtonType.outline,
         icon: Padding(
           padding: const EdgeInsets.only(right: 8, top: 6, bottom: 6),
@@ -633,7 +642,7 @@ class _SignInOptionsContentState extends State<SignInOptionsContent> {
   }
 
   Widget _buildTermsOfService() {
-    return Text.rich(
+    final text = Text.rich(
       TextSpan(
         style: context.theme.textTheme.bodyMedium,
         children: [
@@ -645,9 +654,38 @@ class _SignInOptionsContentState extends State<SignInOptionsContent> {
             context.l10n.termsOfService(Environment.appName),
             onTap: () => launchUrlString(Environment.termsUrl),
           ),
+          if (Environment.requireTermsConsent &&
+              Environment.privacyPolicyUrl.isNotEmpty) ...[
+            TextSpan(text: context.l10n.termsAndPrivacyJoiner),
+            buildActionText(
+              context,
+              context.l10n.privacyPolicy,
+              onTap: () => launchUrlString(Environment.privacyPolicyUrl),
+            ),
+          ],
           TextSpan(text: '.'),
         ],
       ),
+    );
+
+    if (!Environment.requireTermsConsent) return text;
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Checkbox(
+          key: SignInOptionsContent.termsCheckboxKey,
+          value: _termsAccepted,
+          onChanged: (value) =>
+              setState(() => _termsAccepted = value ?? false),
+        ),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: text,
+          ),
+        ),
+      ],
     );
   }
 }

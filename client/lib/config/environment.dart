@@ -46,6 +46,11 @@ class Environment {
       String.fromEnvironment('COPYRIGHT_STATEMENT');
   static const shareLinkUrl = String.fromEnvironment('SHARE_LINK_URL');
   static const termsUrl = String.fromEnvironment('TERMS_URL');
+
+  /// Require an active tick of the terms (and privacy policy, if set) before
+  /// sign-in or sign-up, as GDPR consent-based deployments need.
+  static const requireTermsConsent =
+      bool.fromEnvironment('REQUIRE_TERMS_CONSENT');
   static const pricingUrl = String.fromEnvironment('PRICING_URL');
   static const aboutUrl = String.fromEnvironment('ABOUT_URL');
   static const supportEmail = String.fromEnvironment('SUPPORT_EMAIL');

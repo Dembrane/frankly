@@ -1402,6 +1402,10 @@
   "templates": "Templates",
   "termsAgreementPrefix": "By signing in, registering, or using {appName}, I agree to be bound by the ",
   "termsOfService": "{appName} Terms of Service",
+  "@termsAndPrivacyJoiner": {
+    "description": "Joins the Terms of Service and Privacy Policy links in the sign-in consent line"
+  },
+  "termsAndPrivacyJoiner": " and the ",
   "textCopied": "Text copied!",
   "textTitle": "Text Title",
   "thatsIt": "That's it!",
